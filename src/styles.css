@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: Inter;
+  src: 
+    url(./font/Inter-Medium.woff2)  format("woff2");
+  font-weight: normal;
+}
+@font-face {
+  font-family: Inter;
+  src: 
+    url(./font/Inter-SemiBold.woff2)  format("woff2");
+  font-weight: bold;
+}
+@font-face {
+  font-family: Inter;
+  src: 
+    url(./font/Inter-ExtraLight.woff2)  format("woff2");
+  font-weight: lighter;
+}
+
+html,
+body,
+#root {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter','Lucida Sans', Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  background-color: #04141C;
+  color:#FCFCF4;
+}
+
+footer{
+  height: 30vh;
+  position: absolute;
+  bottom: 0;
+  background-color: #B5221A;
+  width: 100vw;
+}
+footer div{
+  position: absolute;
+  top: 7vh
+}
+
+.container{
+  /* height: 100vh; */
+  max-width: 100vw;
+  padding: 0;
+}
+
+button{
+  background-color: #B5221A;
+  border-width: 0;
+}
+
+.canvas{
+  background-color: #323232;
+  min-height: 400px;
+}
+
+h1{
+  font-weight: normal;
+}
+
+.section{
+  padding-top: 5vh;
+}
+
+#storyboard{
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#storyboard img{ 
+  width:37vw;
+  margin-bottom: 20vh;
+}
+
+.caption{
+  flex-direction: column;
+}
+
+.caption p{
+  padding-top: 2vh;
+  font-size: small;
+}
+
+a{
+  color: #FCFCF4;
+}
+
+a:hover{
+  color: #B5221A;
+}
+
+#header{
+  position: fixed;
+  width: 100vw;
+  height: 10vh;
+  top: 0;
+  z-index: 1;
+  background-color: #B5221A;
+}
+
+.main-row{
+  padding-top: 10vh;
+  padding-bottom: 20vh;
+}
+
+.images{
+  padding: 1rem;
+}
+.images img{
+  height: 350px
+}
+
+
+.italics{
+  font-style: italic;
+}
+.bold{
+  font-weight: bold;
+}

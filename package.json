@@ -1,0 +1,42 @@
+{
+  "homepage": "https://localhost:3000/Akira-slide/home",
+  "dependencies": {
+    "@react-three/drei": "^9.88.7",
+    "@react-three/fiber": "^8.15.8",
+    "@react-three/gltfjsx": "^4.3.4",
+    "@types/three": "^0.158.0",
+    "milligram": "^1.4.1",
+    "react": "^18.2.0",
+    "react-collapsed": "^4.1.2",
+    "react-dom": "^18.2.0",
+    "react-player": "^2.15.1",
+    "react-router-dom": "^6.22.3",
+    "react-scripts": "^5.0.1",
+    "three": "^0.158.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "eslint": "^8.52.0"
+  },
+  "packageManager": "yarn@4.2.2"
+}
