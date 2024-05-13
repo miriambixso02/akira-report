@@ -25,10 +25,18 @@ export default function Production() {
 
     <div class="row main-row">
       <div class="column column-75 container column-offset-10">
-
         <div class="row section">
+          <div class="column column-25">
+            <h1><span class="bold">PRODUCTION</span></h1>
+          </div>
+        </div>
+        <div class="row section capsule">
           <div class="column column-25"> </div>
           <div class="column column-offset-10">
+            <p>
+              La production è quel momento in cui, a partire dai presupposti formali e stilistici stabiliti durante la preproduzione, si vanno a generare tutti i materiali necessari per la produzione del video stesso. Per il progetto è stata composta da: modellazione degli asset e personaggi del corto; produzione dei materiali e texture da attribuire ai modelli; composizione delle scene inserendo i vari elementi nel campo della camera; preparazione degli effetti visivi (vfx); rigging dei personaggi; animazione vera e propria delle componenti in gioco.
+            </p>
+            <h3>Note Tecniche</h3>
             <p>
               I modelli necessari per riprodurre il video sono stati modellati a partire da zero, in quanto non &egrave; stato possibile trovare i diversi asset online.
             </p>
@@ -141,8 +149,7 @@ export default function Production() {
           </div>
 
           <div class="row section">
-            <div class="column column-25">
-            </div>
+            <div class="column column-25"> </div>
 
             <div class="column column-offset-10">
               <h3>Modellazione ambiente</h3>
@@ -165,6 +172,17 @@ export default function Production() {
                   Scena con gli elementi influenzati dal modificatore array e le proxies.
                 </p>
               </div>
+            </div>
+          </div>
+
+          <div class="row section">
+            <div class="column column-25"></div>
+
+            <div class="column column-offset-10">
+              <h3>Grease pencil</h3>
+              <p>
+                Nella fase di modellazione attraverso “mark freestyle edge” sono stati segnati quali spigoli avrebbero interagito con la grease pencil.
+              </p>
             </div>
           </div>
         </Collapse>
