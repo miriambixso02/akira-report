@@ -1,9 +1,7 @@
 import { Canvas } from "@react-three/fiber"
-import { Loader, OrbitControls } from "@react-three/drei"
+import { OrbitControls } from "@react-three/drei"
 
 
-import Footer from "../components/footer"
-import Header from "../components/header"
 import Lights from "../components/lights"
 
 export default function Postproduction() {

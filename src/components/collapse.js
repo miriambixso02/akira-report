@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useCollapse } from "react-collapsed";
 
-export default function Collapse({ isActive, children }) {
+export default function Collapse({ isActive, children, name }) {
   const [isExpanded, setExpanded] = React.useState(isActive);
   const { getToggleProps, getCollapseProps } = useCollapse({
     isExpanded
@@ -13,18 +13,19 @@ export default function Collapse({ isActive, children }) {
 
   return (
     <>
-      <button
+      <div
         {...getToggleProps({
-          style: { display: "block" },
+          style: {
+            display: "block",
+            cursor: "pointer"
+          },
           onClick: () => setExpanded((x) => !x)
         })}
       >
-        {isActive ? "Collapse" : "Expand"}
-      </button>
+        <h1>{name}</h1>
+        <hr></hr>
+      </div>
       <div {...getCollapseProps()}>
-        {/* <h2 style={{ margin: 0, padding: 10 }}>
-          Start editing to see some magic happen!
-        </h2> */}
         {children}
       </div>
     </>

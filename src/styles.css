@@ -39,15 +39,12 @@ body {
 }
 
 footer{
-  height: 30vh;
+  height: 21vh;
   position: absolute;
   bottom: 0;
   background-color: #B5221A;
   width: 100vw;
-}
-footer div{
-  position: absolute;
-  top: 7vh
+  padding: 2vh 0;
 }
 
 .container{
@@ -68,6 +65,8 @@ button{
 
 h1{
   font-weight: normal;
+  font-size: 3.9rem;
+  margin-bottom: 0;
 }
 
 .section{
@@ -81,7 +80,6 @@ h1{
 
 #storyboard img{ 
   width:37vw;
-  margin-bottom: 20vh;
 }
 
 .caption{
@@ -112,7 +110,7 @@ a:hover{
 
 .main-row{
   padding-top: 10vh;
-  padding-bottom: 20vh;
+  padding-bottom: 30vh;
 }
 
 .images{
@@ -128,4 +126,36 @@ a:hover{
 }
 .bold{
   font-weight: bold;
+}
+
+.custom-scroll-to-top {
+  background-color: #FCFCF4;
+  display: flex;
+  flex-direction: row;
+  right: 40px;
+  bottom: 40px;
+  position: fixed;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: 7px;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border: none;
+}
+
+.scroll-to-top:active {
+  transform: matrix(0.95, 0, 0, 0.95, 0, 0);
+}
+
+#team{
+  text-align: right;
+}
+
+.capsule{
+  padding-top: 0;
+}
+
+hr{
+  margin: 2vh 0 3.5vh 0;
 }

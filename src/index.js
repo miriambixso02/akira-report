@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import ScrollToTop from "react-scroll-to-top";
 
 import {
   createBrowserRouter,
@@ -43,6 +44,12 @@ createRoot(document.getElementById("root")).render(
     <div class='container'>
       <Header />
       <RouterProvider router={router} />
+      <ScrollToTop
+        className='custom-scroll-to-top'
+        smooth
+        color="#B5221A"
+        viewBox='0 30 256 256'
+      />
       <Footer />
     </div>
   </StrictMode>
