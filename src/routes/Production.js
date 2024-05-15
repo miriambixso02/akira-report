@@ -7,10 +7,16 @@ import ReactPlayer from 'react-player'
 import Collapse from "../components/collapse"
 import Model from "../components/model"
 import Lights from "../components/lights"
+import Slideshow from "../components/slideshow"
+
 import refCapelli from "../assets/img/capelli_reference.png"
 import curvePanelCapelli from "../assets/img/capelli_curve_panel.png"
 import proxiesNodes from "../assets/img/proxies_nodes.png"
 import proxiesVw01 from "../assets/img/proxies_vw_01.png"
+import renderParam01 from "../assets/img/scene_param_01.png"
+import renderParam02 from "../assets/img/scene_param_02.png"
+import allDisplay from "../assets/video/all_display.mp4"
+
 
 export default function Production() {
 
@@ -19,7 +25,8 @@ export default function Production() {
     setIsVideoLoaded(true);
   };
 
-  // TODO: use offset, add slideshow, add scene lights, fix collapse
+  // TODO: add slideshow
+  // TODO: add scene lights
 
   return (
 
@@ -145,6 +152,15 @@ export default function Production() {
               <p>
                 <span class="bold">Vestiti:</span> a partire da dei cubi disposti secondo le reference delle immagini del film, si è applicato un subdivision surface e si è andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione più piccoli. Il tutto è stato fatto utilizzando il dynamic topology.
               </p>
+
+              <p>
+                <span class="bold">Regolazione delle normali:</span> usando l’add-on Abnormal si “sferizzano” le normali per ottenere uno shading più soffice.
+              </p>
+              <blockquote>
+                <p><em><span class="bold">Source:</span>
+                  <br /><a href="https://github.com/bnpr/Abnormal " target="blank">Abnormal add-on</a>
+                </em></p>
+              </blockquote>
             </div>
           </div>
 
@@ -196,8 +212,54 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                Per i materiali, al fine di mantenere uno stile anime con campiture piatte, abbiamo usato nello shader editor la color ramp con impostazione constant. Per aggiungervi delle texture o caratteristiche particolari &egrave; stato usanto il mix shader.
+                Nel pannello di render sono state impostate le seguenti caratteristiche per assicurare il corretto funzionamento della color ramp e delle luci (bloom):
               </p>
+
+              <div class="row images">
+                <img src={renderParam01} alt="renderParam01"></img>
+                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+              </div>
+              <div class="caption">
+                <p>
+                  Parametri per il render.
+                </p>
+              </div>
+
+              <p>
+                Al fine di mantenere uno stile anime con campiture piatte, sono state usate, in generale, nello shader editor delle color ramp con impostazione constant che gestivano i colori e le ombre. Per aggiungervi delle texture o caratteristiche particolari (es. pattern procedurali) è stato usato il mix shader.
+              </p>
+
+              <p>
+                <span class="bold"> Vetro:</span> parabrezza e occhiali da motocicletta sono stati realizzati ponendo il blend mode del materiale come Alpha Blend e modificando i parametri del BSDF (Subsurface IOR: 1.4; Specular: 0.5; Roughness: 0.31; Transmission: 1.00; Alpha: 0,484). Sono stati seguiti i seguenti tutorial:
+              </p>
+
+              <p>
+                <span class="bold">Schermi:</span> i materiali dei contachilometri sono stati ottenuti andando ad applicarvi un video texture, precedentemente animato in After Effects. Inoltre, è stato aggiunto un emission per creare l’effetto di illuminazione dato dai led delle scritte. Questo metodo, oltre ad essere stato utilizzato per il display delle moto, è stato usato anche per il cerchione posteriore della moto di Kaneda, la quale in una scena si illuminava ruotando su sé stesso.
+              </p>
+              <ReactPlayer
+                url={allDisplay}
+                playing={true}
+                controls={false}
+                muted={true}
+                playsinline={true}
+                loop={true}
+                onReady={onLoadedData}
+              />
+              <div class="caption">
+                <p>
+                  Texture animate dei display delle moto
+                </p>
+              </div>
+
+
+              <p>
+                <span class="bold">Ruota:</span> utilizzando la brick texture come bump e modificandone i parametri si è ottenuto un materiale che presentava le linee verticali delle scanalature della ruota.
+              </p>
+
+              <p>
+                <span class="bold">Fanali:</span> per entrambe le moto si è creato un materiale con emission per illuminare i fari anteriori e posteriori.
+              </p>
+
             </div>
           </div>
         </Collapse>
@@ -212,7 +274,14 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                cosa significa compositing?
+                Si è andati a comporre le scene posizionando i personaggi nell’ambiente creato e impostando tutte le luci necessarie ad illuminare le scene in maniera più simile possibile al video originale. In alcuni shot del video originale sono presenti delle incoerenze a livello di posizionamento delle luci. Per rimanere fedeli alla reference, si è optato di modificare di scena in scena le luci che la illuminavano e in alcuni casi di adattare i materiali degli oggetti.
+              </p>
+              <div class="row images">
+                <img src={renderParam01} alt="renderParam01"></img>
+                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+              </div>
+              <p>
+                Inoltre, durante la composizione delle scene, si è notato che mantenendo disattivata la spunta delle soft shadow si veniva a creare un errore con le luci messe in scena. Per ovviare a ciò, si è previsto di renderizzare con le soft shadow attive, le inquadrature a campo largo e con le hard shadow, le inquadrature ravvicinate, ottenendo quindi contorni con ombre nette.
               </p>
             </div>
           </div>
@@ -228,7 +297,51 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                effetti
+                <span class="bold">Scintille ruote:</span> l’elettricità generata dalle ruote della moto di Kaneda è stata creata a partire da un segmento di curva suddiviso, a cui è stato applicato un displacement per ogni direzione e uno skin modifier per lo spessore. Attribuendo ai vertici estremi la dipendenza da un oggetto empty, è stato possibile simulare un movimento causale della scintilla grazie all’applicazione di un noise al movimento dell’empty stesso. Inoltre, si è andato a modificare la posizione del materiale nel tempo per poter utilizzare le stesse mesh per scintille che compaiono in momenti diversi. Per creare l’elettricità, è stato usato il seguente tutorial:
+              </p>
+
+              <p>
+                Infine, per aggiungere le scintille più piccole, sono state usate delle particelle il cui emitter era dato dagli oggetti scintilla precedentemente creati. A seconda dell’effetto che si voleva ottenere, ad esse è stata assegnata una velocità iniziale nella direzione del movimento della scintilla.
+              </p>
+              <p>
+                <span class="bold">Polvere:</span> è stata creata una simulazione di fluidi gassosi a cui è poi stata attribuita una mesh. Questo è stato fatto per poter avere sia la casualità di un fluido, che si può ottenere attraverso una simulazione, che l’aspetto 2d, ottenuto assegnandogli un materiale apposito.
+              </p>
+              <p>
+                <span class="bold">Sassolini:</span> in alcuni shot delle moto, ci sono dei sassolini che vengono sbalzati via dal passaggio dei veicoli. Questi sono stati realizzati attraverso degli effetti particellari di colore nero. I sassi più grossi, sono invece delle mesh modellate di diversa forma.
+
+                Per le moto si è seguito il seguente tutorial e l’obiettivo del rig era quello di poter sterzare il manubrio per la scena di caduta di Joker e lo slittamento di Kaneda.</p>
+              <ReactPlayer
+                url={"https://www.youtube.com/watch?v=t9lcvW_yZYQ"}
+                playing={false}
+                controls={false}
+                muted={true}
+                playsinline={true}
+                onReady={onLoadedData}
+              />
+              <br />
+              <p>
+                Il rig dei personaggi è stato ottenuto grazie all’add-on di Blender Rigify. Attraverso il metarig e il weight paint, sono stati imparentati i bones al corpo dei personaggi. Inoltre, è stato modificato il peso del weight paint del meta rig a seconda della scena, per ottenere posizioni che attraverso l’auto weight non sarebbero venute correttamente.</p>
+              <ReactPlayer
+                url={"https://www.youtube.com/watch?v=f2pTkW-1JkE"}
+                playing={false}
+                controls={false}
+                muted={true}
+                playsinline={true}
+                onReady={onLoadedData}
+              />
+              <br />
+              <ReactPlayer
+                url={"https://www.youtube.com/watch?v=4fICQmBEt4Y"}
+                playing={false}
+                controls={false}
+                muted={true}
+                playsinline={true}
+                onReady={onLoadedData}
+              />
+              <br />
+              <p>
+                Per l’animazione della faccia invece di applicare il rig si è deciso di optare per l’uso di shape keys, dato che le espressioni facciali dei personaggi sono poche e molto statiche.
+
               </p>
             </div>
           </div>
@@ -264,7 +377,7 @@ export default function Production() {
           </div>
         </Collapse>
 
-      </div>
+      </div >
       <div class="column"></div>
     </div >
 

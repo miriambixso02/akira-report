@@ -154,12 +154,36 @@ button{
   height: 50px;
   border: none;
 }
-
 .scroll-to-top:active {
   transform: matrix(0.95, 0, 0, 0.95, 0, 0);
 }
 
+/* slideshow */
+.slideshow {
+  margin: 0 auto;
+  overflow: hidden;
+}
+.slideshowSlider {
+  white-space: nowrap;
+  transition: ease 1000ms;
+}
+.slide {
+  display: inline-block;
+  max-height: 400px;
+}
 
-
-
-
+/* buttons */
+.slideshowDots {
+  text-align: center;
+}
+.slideshowDot {
+  display: inline-block;
+  height: 1vh;
+  width: 1vh;
+  cursor: pointer;
+  margin: 15px 7px 0px;
+  background-color: #FCFCF4;
+}
+.slideshowDot.active {
+  background-color: #B5221A;
+}
