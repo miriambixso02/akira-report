@@ -16,6 +16,10 @@ import proxiesVw01 from "../assets/img/proxies_vw_01.png"
 import renderParam01 from "../assets/img/scene_param_01.png"
 import renderParam02 from "../assets/img/scene_param_02.png"
 import allDisplay from "../assets/video/all_display.mp4"
+import jokerLight from "../assets/img/original_joker_wronglight.png"
+import streetMaterial from "../assets/img/material_strada.png"
+import wheelMaterial from "../assets/img/material_ruota.png"
+import motoMaterial from "../assets/img/material_scocca_kaneda.png"
 
 
 export default function Production() {
@@ -41,14 +45,14 @@ export default function Production() {
           <div class="column column-25"> </div>
           <div class="column column-offset-10">
             <p>
-              La production è quel momento in cui, a partire dai presupposti formali e stilistici stabiliti durante la preproduzione, si vanno a generare tutti i materiali necessari per la produzione del video stesso. Per il progetto è stata composta da: modellazione degli asset e personaggi del corto; produzione dei materiali e texture da attribuire ai modelli; composizione delle scene inserendo i vari elementi nel campo della camera; preparazione degli effetti visivi (vfx); rigging dei personaggi; animazione vera e propria delle componenti in gioco.
+              La production &egrave; quel momento in cui, a partire dai presupposti formali e stilistici stabiliti durante la preproduzione, si vanno a generare tutti i materiali necessari per la produzione del video stesso. Per il progetto &egrave; stata composta da: modellazione degli asset e personaggi del corto; produzione dei materiali e texture da attribuire ai modelli; composizione delle scene inserendo i vari elementi nel campo della camera; preparazione degli effetti visivi (vfx); rigging dei personaggi; animazione vera e propria delle componenti in gioco.
             </p>
             <h3>Note Tecniche</h3>
             <p>
               I modelli necessari per riprodurre il video sono stati modellati a partire da zero, in quanto non &egrave; stato possibile trovare i diversi asset online.
             </p>
             <p>
-              Fin da subito, si &egrave; capito che l&apos;engine di rendering più adatto per restituire uno stile anime 2d &egrave; Eevee. Per&ograve;, in alcune prove iniziali, &egrave; stato riscontrato un problema causato dalle ombre proiettate: esse risultavano seghettate, nonostante le superfici potessero essere completamente piatte. Per ridurre questo effetto sono stati alterati i parametri qualitativi delle ombre, modificando nelle shadows il cube size e il cascade size.
+              Fin da subito, si &egrave; capito che l&apos;engine di rendering pi&ugrave; adatto per restituire uno stile anime 2d &egrave; Eevee. Per&ograve;, in alcune prove iniziali, &egrave; stato riscontrato un problema causato dalle ombre proiettate: esse risultavano seghettate, nonostante le superfici potessero essere completamente piatte. Per ridurre questo effetto sono stati alterati i parametri qualitativi delle ombre, modificando nelle shadows il cube size e il cascade size.
             </p>
             <blockquote>
               <p><em><span class="bold">Sources:</span>
@@ -114,31 +118,42 @@ export default function Production() {
                 <span class="bold">Corpi dei personaggi:</span> &egrave; stato creato un manichino di partenza in t-pose seguendo il metodo proposto in classe, in cui, usando delle reference per la visione dall&apos;alto, di fronte e laterale, si andava a modificare un cubo suddiviso in tante facce per ricostruire la forma seguendo il perimetro della figura. Le mani e i piedi sono stati realizzati in un file separato, mantenendo, per&ograve;, lo stesso numero di edges per collegarli al corpo principale e unirli con join (CTRL+J). A partire dal manichino standard sono state modificate le proporzioni per ottenere le dimensioni corrette dei personaggi.
               </p>
 
+              {/*    <div class="row">
+                <div class="column column-25"></div>
+                <div class="column caption column-offset-10">
+                  <Slideshow img={ref} />
+                  <p>
+                    Moodboard composte di reference.
+                  </p>
+                </div>
+              </div> */}
+
               <p>
                 <span class="bold">Testa:</span> si &egrave; ottenuta estruendo i punti a partire da una reference della testa del personaggio. In seguito, sono stati applicati i modificatori mirror e subdivision surface. Una particolarit&agrave; della faccia &egrave; il fatto che la mesh attorno alla bocca &egrave; composta principalmente da triangoli, in maniera tale che in fase di inserimento dei materiali e delle luci, non si venissero a formare delle ombre non volute.
               </p>
-              <ReactPlayer
-                url="https://www.youtube.com/watch?v=uptuXWNWpk0"
-                playing={false}
-                controls={true}
-                muted={true}
-                playsinline={true}
-                onReady={onLoadedData}
-              />
-              <br />
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=uptuXWNWpk0" target="blank">How to Make Anime FACE in Blender Explained! + Custom Shadows</a>
+                </em></p>
+              </blockquote>
+              {/* <div class="row">
+                <div class="column column-25"></div>
+                <div class="column caption column-offset-10">
+                  <Slideshow img={ref} />
+                  <p>
+                    Moodboard composte di reference.
+                  </p>
+                </div>
+              </div> */}
 
               <p>
-                <span class="bold">Capelli:</span> utilizzando le curve, si è andato a creare  delle ciocche di capelli stilizzati, ricavate a partire dal cerchio, la cui forma e spessore erano dettate da una curva chiusa.
+                <span class="bold">Capelli:</span> utilizzando le curve, si &egrave; andato a creare  delle ciocche di capelli stilizzati, ricavate a partire dal cerchio, la cui forma e spessore erano dettate da una curva chiusa.
               </p>
-              <ReactPlayer
-                url="https://www.youtube.com/watch?v=ethg2nYSjqg"
-                playing={false}
-                controls={true}
-                muted={true}
-                playsinline={true}
-                onReady={onLoadedData}
-              />
-
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=ethg2nYSjqg" target="blank">How to create FAST Stylized Hair/Fur in Blender 4.0 post</a>
+                </em></p>
+              </blockquote>
               <div class="row images">
                 <img src={refCapelli} alt="reference capelli"></img>
                 <img src={curvePanelCapelli} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
@@ -150,11 +165,11 @@ export default function Production() {
               </div>
 
               <p>
-                <span class="bold">Vestiti:</span> a partire da dei cubi disposti secondo le reference delle immagini del film, si è applicato un subdivision surface e si è andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione più piccoli. Il tutto è stato fatto utilizzando il dynamic topology.
+                <span class="bold">Vestiti:</span> a partire da alcuni cubi disposti secondo le reference delle immagini del film, si &egrave; applicato un subdivision surface e si &egrave; andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione pi&ugrave; piccoli. Il tutto &egrave; stato fatto utilizzando il dynamic topology.
               </p>
 
               <p>
-                <span class="bold">Regolazione delle normali:</span> usando l’add-on Abnormal si “sferizzano” le normali per ottenere uno shading più soffice.
+                <span class="bold">Regolazione delle normali:</span> usando l&apos;add-on Abnormal (versione 1.1.2) si “sferizzano” le normali per ottenere uno shading pi&ugrave; soft.
               </p>
               <blockquote>
                 <p><em><span class="bold">Source:</span>
@@ -170,11 +185,11 @@ export default function Production() {
             <div class="column column-offset-10">
               <h3>Modellazione ambiente</h3>
               <p>
-                Nella clip selezionata, solo alcuni frame presentano degli sfondi, mentre nel resto del video il background è nero. Per il fondale nella prima e ultima inquadratura è stata utilizzata l’immagine originale dello sfondo del video e, per ottenere un effetto di parallasse simile a quello originale, essa è stata divisa su due piani. Questa scelta ha permesso di mantenere una maggiore fedeltà con la reference e ridurre il peso di calcolo per il rendering.
+                Nella clip selezionata, solo alcuni frame presentano degli sfondi, mentre nel resto del video il background &egrave; nero. Per il fondale nella prima e ultima inquadratura &egrave; stata utilizzata l&apos;immagine originale dello sfondo del video e, per ottenere un effetto di parallasse simile a quello originale, essa &egrave; stata divisa su due piani. Questa scelta ha permesso di mantenere una maggiore fedelt&agrave; con la reference e ridurre il peso di calcolo per il rendering.
                 <br />
                 <br />
-                Per ottenere una fila di lampioni, i cespugli e il guardrail si è utilizzato il modificatore array
-                (<span class="italics">Fit type: fixed count; Factor X: 1.0</span>). Per non appesantire la scena nella viewport sono state create delle proxies attraverso i geometry nodes. Infine, per quanto riguarda i cespugli, essi sono stati realizzati a partire da un parallelepipedo a cui è stato applicato un subdivide ed è stato scolpito con inflate e tagliato alle estremità, al fine di ottenere dei cespugli seamless nel momento in cui venivano ripetuti per mezzo del modificatore array.
+                Per ottenere una fila di lampioni, i cespugli e il guardrail si &egrave; utilizzato il modificatore array
+                (<span class="italics">Fit type: fixed count; Factor X: 1.0</span>). Per non appesantire la scena nella viewport sono state create delle proxies attraverso i geometry nodes. Infine, per quanto riguarda i cespugli, essi sono stati realizzati a partire da un parallelepipedo a cui &egrave; stato applicato un subdivide ed &egrave; stato scolpito con inflate e tagliato alle estremit&agrave;, al fine di ottenere dei cespugli seamless nel momento in cui venivano ripetuti per mezzo del modificatore array.
               </p>
 
               <div class="row images">
@@ -193,7 +208,6 @@ export default function Production() {
 
           <div class="row section">
             <div class="column column-25"></div>
-
             <div class="column column-offset-10">
               <h3>Grease pencil</h3>
               <p>
@@ -226,15 +240,29 @@ export default function Production() {
               </div>
 
               <p>
-                Al fine di mantenere uno stile anime con campiture piatte, sono state usate, in generale, nello shader editor delle color ramp con impostazione constant che gestivano i colori e le ombre. Per aggiungervi delle texture o caratteristiche particolari (es. pattern procedurali) è stato usato il mix shader.
+                Al fine di mantenere uno stile anime con campiture piatte, sono state usate, in generale, nello shader editor delle color ramp con impostazione constant che gestivano i colori e le ombre. Per aggiungervi delle texture o caratteristiche particolari (es. pattern procedurali) &egrave; stato usato il mix shader.
               </p>
+              <div class="row images">
+                <img src={motoMaterial} alt="materiale moto"></img>
+              </div>
+              <div class="caption">
+                <p>
+                  Materiale della moto di Kaneda.
+                </p>
+              </div>
 
               <p>
-                <span class="bold"> Vetro:</span> parabrezza e occhiali da motocicletta sono stati realizzati ponendo il blend mode del materiale come Alpha Blend e modificando i parametri del BSDF (Subsurface IOR: 1.4; Specular: 0.5; Roughness: 0.31; Transmission: 1.00; Alpha: 0,484). Sono stati seguiti i seguenti tutorial:
+                <span class="bold"> Vetro:</span> parabrezza e occhiali da motocicletta sono stati realizzati ponendo il blend mode del materiale come Alpha Blend e modificando i parametri del BSDF (<span class="italics">Subsurface IOR: 1.4; Specular: 0.5; Roughness: 0.31; Transmission: 1.00; Alpha: 0,484</span>).
               </p>
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://blender.stackexchange.com/questions/81851/does-transparency-work-in-eevee " target="blank">Transparency in Eevee</a>
+                  <br /><a href="https://www.youtube.com/watch?v=K6Oom8gFch4" target="blank">How to make a parallax shader</a>
+                </em></p>
+              </blockquote>
 
               <p>
-                <span class="bold">Schermi:</span> i materiali dei contachilometri sono stati ottenuti andando ad applicarvi un video texture, precedentemente animato in After Effects. Inoltre, è stato aggiunto un emission per creare l’effetto di illuminazione dato dai led delle scritte. Questo metodo, oltre ad essere stato utilizzato per il display delle moto, è stato usato anche per il cerchione posteriore della moto di Kaneda, la quale in una scena si illuminava ruotando su sé stesso.
+                <span class="bold">Schermi:</span> i materiali dei contachilometri sono stati ottenuti andando ad applicarvi un video texture, precedentemente animato in After Effects. Inoltre, &egrave; stato aggiunto un emission per creare l&apos;effetto di illuminazione dato dai led delle scritte. Questo metodo, oltre ad essere stato utilizzato per il display delle moto, &egrave; stato usato anche per il cerchione anteriore della moto di Kaneda, che in una scena si illuminava ruotando su s&eacute; stesso.
               </p>
               <ReactPlayer
                 url={allDisplay}
@@ -251,13 +279,33 @@ export default function Production() {
                 </p>
               </div>
 
+              <p>
+                <span class="bold">Ruota:</span> utilizzando la brick texture come bump e modificandone i parametri si &egrave; ottenuto un materiale che presentava le linee verticali delle scanalature della ruota.
+              </p>
+              <div class="row images">
+                <img src={wheelMaterial} alt="materiale strada"></img>
+              </div>
+              <div class="caption">
+                <p>
+                  Materiale della ruota.
+                </p>
+              </div>
 
               <p>
-                <span class="bold">Ruota:</span> utilizzando la brick texture come bump e modificandone i parametri si è ottenuto un materiale che presentava le linee verticali delle scanalature della ruota.
+                <span class="bold">Strada:</span>il materiale utilizzato &egrave; stato ottenuto attraverso il mix shader di un video texture realizzato su After Effects e di linee di azione che si generano in base alle sorgenti di luce.
               </p>
 
+              <div class="row images">
+                <img src={streetMaterial} alt="materiale strada"></img>
+              </div>
+              <div class="caption">
+                <p>
+                  Materiale della strada.
+                </p>
+              </div>
+
               <p>
-                <span class="bold">Fanali:</span> per entrambe le moto si è creato un materiale con emission per illuminare i fari anteriori e posteriori.
+                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per illuminare i fari anteriori e posteriori.
               </p>
 
             </div>
@@ -266,7 +314,7 @@ export default function Production() {
 
 
         <Collapse
-          name={"Mise-en-scène"}
+          name={"Mise-en-scéne"}
         >
           <div class="row section capsule">
             <div class="column column-25">
@@ -274,14 +322,19 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                Si è andati a comporre le scene posizionando i personaggi nell’ambiente creato e impostando tutte le luci necessarie ad illuminare le scene in maniera più simile possibile al video originale. In alcuni shot del video originale sono presenti delle incoerenze a livello di posizionamento delle luci. Per rimanere fedeli alla reference, si è optato di modificare di scena in scena le luci che la illuminavano e in alcuni casi di adattare i materiali degli oggetti.
+                Le scene sono state composte posizionando i personaggi nell&apos;ambiente creato e impostando tutte le luci necessarie ad illuminare le scene in maniera pi&ugrave; simile possibile al video originale. In alcuni shot del video originale sono presenti delle incoerenze a livello di posizionamento delle luci. Per rimanere fedeli alla reference, si &egrave; optato di modificare di scena in scena le luci che la illuminavano e in alcuni casi di adattare i materiali degli oggetti.
               </p>
               <div class="row images">
-                <img src={renderParam01} alt="renderParam01"></img>
-                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+                <img src={jokerLight} alt="jokerLight"></img>
+
+              </div>
+              <div class="caption">
+                <p>
+                  Esempio di errori tecnici presenti negli shot originali
+                </p>
               </div>
               <p>
-                Inoltre, durante la composizione delle scene, si è notato che mantenendo disattivata la spunta delle soft shadow si veniva a creare un errore con le luci messe in scena. Per ovviare a ciò, si è previsto di renderizzare con le soft shadow attive, le inquadrature a campo largo e con le hard shadow, le inquadrature ravvicinate, ottenendo quindi contorni con ombre nette.
+                Inoltre, durante la composizione delle scene, si &egrave; notato che mantenendo disattivata la spunta delle soft shadow si veniva a creare un errore con le luci messe in scena. Per ovviare a ci&ograve;, si &egrave; previsto di renderizzare con le soft shadow attive le inquadrature a campo largo e con le hard shadow le inquadrature ravvicinate, ottenendo quindi contorni con ombre nette.
               </p>
             </div>
           </div>
@@ -297,51 +350,27 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                <span class="bold">Scintille ruote:</span> l’elettricità generata dalle ruote della moto di Kaneda è stata creata a partire da un segmento di curva suddiviso, a cui è stato applicato un displacement per ogni direzione e uno skin modifier per lo spessore. Attribuendo ai vertici estremi la dipendenza da un oggetto empty, è stato possibile simulare un movimento causale della scintilla grazie all’applicazione di un noise al movimento dell’empty stesso. Inoltre, si è andato a modificare la posizione del materiale nel tempo per poter utilizzare le stesse mesh per scintille che compaiono in momenti diversi. Per creare l’elettricità, è stato usato il seguente tutorial:
+                <span class="bold">Scintille ruote:</span> l&apos;elettricit&agrave; generata dalle ruote della moto di Kaneda &egrave; stata creata a partire da un segmento di curva suddiviso, a cui &egrave; stato applicato un displacement per ogni direzione e uno skin modifier per lo spessore. Attribuendo ai vertici estremi la dipendenza da un oggetto empty, &egrave; stato possibile simulare un movimento casuale della scintilla grazie all&apos;applicazione di un noise al movimento dell&apos;empty stesso. Inoltre, si &egrave; andato a modificare la posizione del materiale nel tempo per poter utilizzare le stesse mesh per scintille che compaiono in momenti diversi.
               </p>
-
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=7_loDcu7N8o" target="blank">How to make lightning strike and ground collapse tutorial</a>
+                </em></p>
+              </blockquote>
               <p>
-                Infine, per aggiungere le scintille più piccole, sono state usate delle particelle il cui emitter era dato dagli oggetti scintilla precedentemente creati. A seconda dell’effetto che si voleva ottenere, ad esse è stata assegnata una velocità iniziale nella direzione del movimento della scintilla.
+                Infine, per aggiungere le scintille pi&ugrave; piccole, sono state usate delle particelle il cui emitter era dato dagli oggetti scintilla precedentemente creati. A seconda dell&apos;effetto che si voleva ottenere, ad esse &egrave; stata assegnata una velocit&agrave; iniziale nella direzione del movimento della scintilla.
               </p>
               <p>
-                <span class="bold">Polvere:</span> è stata creata una simulazione di fluidi gassosi a cui è poi stata attribuita una mesh. Questo è stato fatto per poter avere sia la casualità di un fluido, che si può ottenere attraverso una simulazione, che l’aspetto 2d, ottenuto assegnandogli un materiale apposito.
+                <span class="bold">Polvere:</span> &egrave; stata creata una simulazione di fluidi gassosi a cui &egrave; poi stata attribuita una mesh. Questo &egrave; stato fatto per poter avere sia la casualit&agrave; di un fluido, che si pu&ograve; ottenere attraverso una simulazione, che l&apos;aspetto 2d, ottenuto assegnandogli un materiale apposito.
               </p>
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=j0r-pG8uulY " target="blank">Blender tire smoke effect tutorial</a>
+                  <br /><a href="https://www.youtube.com/watch?v=4QMuXQH_5ZA" target="blank">Volume to Mesh Modifier w/ Mantaflow (2.91)</a>
+                </em></p>
+              </blockquote>
               <p>
-                <span class="bold">Sassolini:</span> in alcuni shot delle moto, ci sono dei sassolini che vengono sbalzati via dal passaggio dei veicoli. Questi sono stati realizzati attraverso degli effetti particellari di colore nero. I sassi più grossi, sono invece delle mesh modellate di diversa forma.
-
-                Per le moto si è seguito il seguente tutorial e l’obiettivo del rig era quello di poter sterzare il manubrio per la scena di caduta di Joker e lo slittamento di Kaneda.</p>
-              <ReactPlayer
-                url={"https://www.youtube.com/watch?v=t9lcvW_yZYQ"}
-                playing={false}
-                controls={false}
-                muted={true}
-                playsinline={true}
-                onReady={onLoadedData}
-              />
-              <br />
-              <p>
-                Il rig dei personaggi è stato ottenuto grazie all’add-on di Blender Rigify. Attraverso il metarig e il weight paint, sono stati imparentati i bones al corpo dei personaggi. Inoltre, è stato modificato il peso del weight paint del meta rig a seconda della scena, per ottenere posizioni che attraverso l’auto weight non sarebbero venute correttamente.</p>
-              <ReactPlayer
-                url={"https://www.youtube.com/watch?v=f2pTkW-1JkE"}
-                playing={false}
-                controls={false}
-                muted={true}
-                playsinline={true}
-                onReady={onLoadedData}
-              />
-              <br />
-              <ReactPlayer
-                url={"https://www.youtube.com/watch?v=4fICQmBEt4Y"}
-                playing={false}
-                controls={false}
-                muted={true}
-                playsinline={true}
-                onReady={onLoadedData}
-              />
-              <br />
-              <p>
-                Per l’animazione della faccia invece di applicare il rig si è deciso di optare per l’uso di shape keys, dato che le espressioni facciali dei personaggi sono poche e molto statiche.
-
+                <span class="bold">Sassolini:</span> in alcuni shot delle moto, ci sono dei sassolini che vengono sbalzati via dal passaggio dei veicoli. Questi sono stati realizzati attraverso degli effetti particellari a partire da una collection di sassolini. I sassi pi&ugrave; grossi sono, invece, delle mesh modellate di diversa forma.
               </p>
             </div>
           </div>
@@ -353,11 +382,37 @@ export default function Production() {
         >
           <div class="row section capsule">
             <div class="column column-25"> </div>
-
             <div class="column column-offset-10">
               <p>
-                yay
+                Per le moto si è seguito il seguente tutorial e l’obiettivo del rig era quello di poter sterzare il manubrio per la scena di caduta di Joker e lo slittamento di Kaneda.</p>
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=t9lcvW_yZYQ" target="blank">How To Rig Motorcycle in Blender 2.9 - Blender 3D</a>
+                </em></p>
+              </blockquote>
+
+              <p>
+                Il rig dei personaggi è stato ottenuto grazie all’add-on di Blender Rigify. Attraverso il metarig e il weight paint, sono stati imparentati i bones al corpo dei personaggi. Inoltre, è stato modificato il peso del weight paint del meta rig perché, avendo una mesh molto complessa, l’auto weight no era in grado di garantire il coretto movimento delle parti.</p>
+
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=f2pTkW-1JkE" target="blank">Character Rigging - Blender 2.80 Fundamentals
+                  </a>
+                  <br /><a href="https://www.youtube.com/watch?v=4fICQmBEt4Y" target="blank">Blender 2.82 : Weight Painting In 5 Minutes </a>
+                </em></p>
+              </blockquote>
+
+              <p>
+                Per braccia e gambe dei personaggi, sono stati creati anche dei bones aggiuntivi per poter animare gli arti con la cinematica inversa. Un esempio importante è dato dalle mani dei personaggi che sono posizionate sul manubrio delle loro moto.
               </p>
+              <p>
+                Per l’animazione della faccia, invece di applicare il rig, si è deciso di optare per l’uso di shape keys, dato che le espressioni facciali dei personaggi sono poche e molto statiche.
+              </p>
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=0bFrZn8xlLw" target="blank">Blender 2.82 : Inverse Kinematics In 60 Seconds! (Arm Rig) </a>
+                </em></p>
+              </blockquote>
             </div>
           </div>
         </Collapse>
