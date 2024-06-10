@@ -48,7 +48,7 @@ createRoot(document.getElementById("root")).render(
         className='custom-scroll-to-top'
         smooth
         color="#B5221A"
-        viewBox='0 30 256 256'
+      // viewBox='0 30 256 256'
       />
       <Footer />
     </div>

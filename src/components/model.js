@@ -16,56 +16,239 @@ const MODELS_BASEPATH = `${process.env.PUBLIC_URL}/models`
 export default function Model() {
 
   const group = useRef()
-  const { nodes, materials, animations } = useGLTF(`${MODELS_BASEPATH}/es_flock.gltf`)
+  const { nodes, materials, animations } = useGLTF(`${MODELS_BASEPATH}/moto_knd.gltf`)
   const { actions } = useAnimations(animations, group)
   return (
     <group ref={group} dispose={null}>
       <group name="Scene">
+        <group name="WheelFt" position={[-0.326, 0.013, -0.147]}>
+          <mesh
+            name="Sphere001"
+            castShadow
+            receiveShadow
+            geometry={nodes.Sphere001.geometry}
+            material={materials.Material}
+          />
+          <mesh
+            name="Sphere001_1"
+            castShadow
+            receiveShadow
+            geometry={nodes.Sphere001_1.geometry}
+            material={nodes.Sphere001_1.material}
+          />
+        </group>
+        <mesh
+          name="cosa_per_elettricità"
+          castShadow
+          receiveShadow
+          geometry={nodes.cosa_per_elettricità.geometry}
+          material={nodes.cosa_per_elettricità.material}
+          position={[-0.326, -0.006, -0.147]}
+        />
+        <group name="WheelBk" position={[-0.147, 0.006, -0.147]}>
+          <mesh
+            name="Cylinder001"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder001.geometry}
+            material={materials.Material}
+          />
+          <mesh
+            name="Cylinder001_1"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder001_1.geometry}
+            material={nodes.Cylinder001_1.material}
+          />
+        </group>
+        <mesh
+          name="cosa_per_elettricità001"
+          castShadow
+          receiveShadow
+          geometry={nodes.cosa_per_elettricità001.geometry}
+          material={nodes.cosa_per_elettricità001.material}
+          position={[-0.147, 0.006, -0.147]}
+        />
+        <group name="Steer" position={[-0.227, -0.01, -0.147]}>
+          <mesh
+            name="model_16002"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002.geometry}
+            material={nodes.model_16002.material}
+          />
+          <mesh
+            name="model_16002_1"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_1.geometry}
+            material={nodes.model_16002_1.material}
+          />
+          <mesh
+            name="model_16002_2"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_2.geometry}
+            material={nodes.model_16002_2.material}
+          />
+          <mesh
+            name="model_16002_3"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_3.geometry}
+            material={nodes.model_16002_3.material}
+          />
+          <mesh
+            name="model_16002_4"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_4.geometry}
+            material={nodes.model_16002_4.material}
+          />
+          <mesh
+            name="model_16002_5"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_5.geometry}
+            material={nodes.model_16002_5.material}
+          />
+          <mesh
+            name="model_16002_6"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_6.geometry}
+            material={nodes.model_16002_6.material}
+          />
+          <mesh
+            name="model_16002_7"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_7.geometry}
+            material={nodes.model_16002_7.material}
+          />
+          <mesh
+            name="model_16002_8"
+            castShadow
+            receiveShadow
+            geometry={nodes.model_16002_8.geometry}
+            material={nodes.model_16002_8.material}
+          />
+        </group>
+        <mesh
+          name="buttone001"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone001.geometry}
+          material={nodes.buttone001.material}
+          position={[-0.225, 0.124, -0.147]}
+        />
+        <mesh
+          name="buttone004"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone004.geometry}
+          material={nodes.buttone004.material}
+          position={[-0.223, 0.12, -0.147]}
+        />
+        <mesh
+          name="buttone002"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone002.geometry}
+          material={nodes.buttone002.material}
+          position={[-0.227, 0.129, -0.147]}
+        />
+        <mesh
+          name="buttone003"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone003.geometry}
+          material={nodes.buttone003.material}
+          position={[-0.227, 0.131, -0.147]}
+        />
+        <mesh
+          name="buttone005"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone005.geometry}
+          material={nodes.buttone005.material}
+          position={[-0.226, 0.129, -0.147]}
+        />
+        <mesh
+          name="buttone006"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone006.geometry}
+          material={nodes.buttone006.material}
+          position={[-0.23, 0.143, -0.147]}
+        />
+        <mesh
+          name="buttone"
+          castShadow
+          receiveShadow
+          geometry={nodes.buttone.geometry}
+          material={nodes.buttone.material}
+          position={[-0.23, 0.143, -0.147]}
+        />
         <group
-          name="Circle"
-          position={[0, 0, -1.998]}
-          rotation={[Math.PI, 0, Math.PI]}
-          scale={0.1}
-        />
-        <group name="Empty" position={[0, 0, -4.889]} />
+          name="Body"
+          position={[-0.484, -0.348, 0.092]}
+          rotation={[Math.PI / 2, -1.166, 0]}
+          scale={[0.099, 0.096, 0.099]}>
+          <mesh
+            name="Cylinder002"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002.geometry}
+            material={materials.Material}
+          />
+          <mesh
+            name="Cylinder002_1"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002_1.geometry}
+            material={nodes.Cylinder002_1.material}
+          />
+          <mesh
+            name="Cylinder002_2"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002_2.geometry}
+            material={nodes.Cylinder002_2.material}
+          />
+          <mesh
+            name="Cylinder002_3"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002_3.geometry}
+            material={nodes.Cylinder002_3.material}
+          />
+          <mesh
+            name="Cylinder002_4"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002_4.geometry}
+            material={nodes.Cylinder002_4.material}
+          />
+          <mesh
+            name="Cylinder002_5"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder002_5.geometry}
+            material={nodes.Cylinder002_5.material}
+          />
+        </group>
         <mesh
-          name="SK_Sparrow"
+          name="BezierCurve004"
           castShadow
           receiveShadow
-          geometry={nodes.SK_Sparrow.geometry}
-          material={materials.M_Sparrow}
-          morphTargetDictionary={nodes.SK_Sparrow.morphTargetDictionary}
-          morphTargetInfluences={nodes.SK_Sparrow.morphTargetInfluences}
-          rotation={[-Math.PI, 1.117, -Math.PI]}
-          scale={0.01}
-        />
-        <mesh
-          name="SK_Sparrow001"
-          castShadow
-          receiveShadow
-          geometry={nodes.SK_Sparrow001.geometry}
-          material={materials.M_Sparrow}
-          morphTargetDictionary={nodes.SK_Sparrow001.morphTargetDictionary}
-          morphTargetInfluences={nodes.SK_Sparrow001.morphTargetInfluences}
-          position={[0.286, 0, 0]}
-          rotation={[0, 1.081, 0]}
-          scale={0.01}
-        />
-        <mesh
-          name="SK_Sparrow002"
-          castShadow
-          receiveShadow
-          geometry={nodes.SK_Sparrow002.geometry}
-          material={materials.M_Sparrow}
-          morphTargetDictionary={nodes.SK_Sparrow002.morphTargetDictionary}
-          morphTargetInfluences={nodes.SK_Sparrow002.morphTargetInfluences}
-          position={[-0.311, 0, 0]}
-          rotation={[-2.347, 1.295, 2.067]}
-          scale={0.01}
+          geometry={nodes.BezierCurve004.geometry}
+          material={materials['vetro.003']}
+          position={[-0.22, 0, -0.147]}
         />
       </group>
     </group>
   )
 }
 
-useGLTF.preload(`${MODELS_BASEPATH}/es_flock.gltf`)
+useGLTF.preload(`${MODELS_BASEPATH}/moto_knd.gltf`)

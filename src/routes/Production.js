@@ -98,7 +98,7 @@ export default function Production() {
               <Canvas class="canvas">
                 <Lights />
                 <Suspense fallback={<Loader />}>
-                  {/* <Model /> */}
+                  <Model />
 
 
                 </Suspense>
@@ -211,8 +211,14 @@ export default function Production() {
             <div class="column column-offset-10">
               <h3>Grease pencil</h3>
               <p>
-                Nella fase di modellazione attraverso “mark freestyle edge” sono stati segnati quali spigoli avrebbero interagito con la grease pencil.
+                Nella fase di modellazione attraverso “mark freestyle edge” sono stati segnati quali spigoli avrebbero interagito con la grease pencil. Per andare a rifinire i dettagli che non erano realizzabili attraverso gli edges gi&agrave; esistenti, sono stati disegnati i tratti e interpolati per seguire i movimenti dei modelli.
               </p>
+              <blockquote>
+                <p><em><span class="bold">Sources:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=BzTN2yTgTj0" target="blank">My Blender 2D/3D Process with Grease Pencil</a>
+                  <br /><a href="https://www.youtube.com/watch?v=xPS3AYe4WJs" target="blank">Experimenting with Blender's Grease Pencil Interpolation</a>
+                </em></p>
+              </blockquote>
             </div>
           </div>
         </Collapse>
@@ -275,7 +281,7 @@ export default function Production() {
               />
               <div class="caption">
                 <p>
-                  Texture animate dei display delle moto
+                  Texture animate dei display delle moto, con corrispettive mappe emission.
                 </p>
               </div>
 
@@ -305,7 +311,7 @@ export default function Production() {
               </div>
 
               <p>
-                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per illuminare i fari anteriori e posteriori.
+                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per  i fari anteriori e posteriori.
               </p>
 
             </div>
