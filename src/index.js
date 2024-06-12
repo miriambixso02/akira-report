@@ -36,7 +36,7 @@ const router = createBrowserRouter(
       element: <Postproduction />,
     },
   ],
-  { basename: '/Akira-slide' }
+  { basename: '/akira-report' }
 );
 
 createRoot(document.getElementById("root")).render(

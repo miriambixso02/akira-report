@@ -1,4 +1,4 @@
-const ADDRESS = "http://localhost:3000/Akira-slide/"
+const ADDRESS = "http://localhost:3000/akira-report/"
 
 export default function Header() {
   return (
