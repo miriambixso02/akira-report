@@ -4,6 +4,9 @@ import { Loader, OrbitControls } from "@react-three/drei"
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
 
+
+
+
 import Collapse from "../components/collapse"
 import Model from "../components/model"
 import Lights from "../components/lights"
@@ -52,7 +55,7 @@ export default function Production() {
               I modelli necessari per riprodurre il video sono stati modellati a partire da zero, in quanto non &egrave; stato possibile trovare i diversi asset online.
             </p>
             <p>
-              Fin da subito, si &egrave; capito che l&apos;engine di rendering pi&ugrave; adatto per restituire uno stile anime 2d &egrave; Eevee. Per&ograve;, in alcune prove iniziali, &egrave; stato riscontrato un problema causato dalle ombre proiettate: esse risultavano seghettate, nonostante le superfici potessero essere completamente piatte. Per ridurre questo effetto sono stati alterati i parametri qualitativi delle ombre, modificando nelle shadows il cube size e il cascade size.
+              Fin da subito, si &egrave; capito che l&apos;engine di rendering nativo di Blender (evitando di scaricare altri eventuali motori di rendering) pi&ugrave; adatto per restituire uno stile anime 2d &egrave; Eevee. Per&ograve;, in alcune prove iniziali, &egrave; stato riscontrato un problema causato dalle ombre proiettate: esse risultavano seghettate, nonostante le superfici potessero essere completamente piatte. Per ridurre questo effetto sono stati alterati i parametri qualitativi delle ombre, modificando nelle shadows il cube size e il cascade size.
             </p>
             <blockquote>
               <p><em><span class="bold">Sources:</span>
@@ -96,14 +99,22 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <Canvas class="canvas">
+
                 <Lights />
                 <Suspense fallback={<Loader />}>
-                  <Model />
+                  <Model
+
+                  />
+
 
 
                 </Suspense>
 
-                <OrbitControls />
+                <OrbitControls
+                  autoRotate={true}
+                  maxDistance={6}
+                  minDistance={1}
+                />
               </Canvas>
             </div>
           </div>
@@ -263,7 +274,7 @@ export default function Production() {
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
                   <br /><a href="https://blender.stackexchange.com/questions/81851/does-transparency-work-in-eevee " target="blank">Transparency in Eevee</a>
-                  <br /><a href="https://www.youtube.com/watch?v=K6Oom8gFch4" target="blank">How to make a parallax shader</a>
+                  <br /><a href="https://www.youtube.com/watch?v=g3PR4uzbXjs" target="blank">How to make a parallax shader</a>
                 </em></p>
               </blockquote>
 
