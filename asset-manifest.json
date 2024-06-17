@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/akira-report/static/css/main.fb23e792.css",
-    "main.js": "/akira-report/static/js/main.f0cceabe.js",
+    "main.js": "/akira-report/static/js/main.713001ba.js",
     "reactPlayerYouTube.js": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js",
     "reactPlayerSoundCloud.js": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js",
     "reactPlayerVimeo.js": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js",
@@ -52,7 +52,7 @@
     "static/media/proxies_nodes.png": "/akira-report/static/media/proxies_nodes.ade5afb0543fc16a40f4.png",
     "index.html": "/akira-report/index.html",
     "main.fb23e792.css.map": "/akira-report/static/css/main.fb23e792.css.map",
-    "main.f0cceabe.js.map": "/akira-report/static/js/main.f0cceabe.js.map",
+    "main.713001ba.js.map": "/akira-report/static/js/main.713001ba.js.map",
     "reactPlayerYouTube.0f0a3f27.chunk.js.map": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js.map",
     "reactPlayerSoundCloud.d9244824.chunk.js.map": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js.map",
     "reactPlayerVimeo.29cd2ab1.chunk.js.map": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js.map",
@@ -70,6 +70,6 @@
   },
   "entrypoints": [
     "static/css/main.fb23e792.css",
-    "static/js/main.f0cceabe.js"
+    "static/js/main.713001ba.js"
   ]
 }
