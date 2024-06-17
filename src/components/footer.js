@@ -1,4 +1,4 @@
-const ADDRESS = "http://localhost:3000/akira-report/"
+const ADDRESS = "http://miriambixso02.github.io/akira-report/"
 
 const Footer = (() => {
   return (
