@@ -7,41 +7,44 @@ import React, { useRef } from 'react'
 import { useAnimations, useGLTF } from '@react-three/drei'
 import { TextureLoader } from 'three/src/loaders/TextureLoader'
 import { useLoader } from '@react-three/fiber'
-import { MeshToonMaterial, NearestFilter, } from 'three';
-
-
-
-import bridge from "../assets/img/moto/bridge.png"
+import { MeshStandardMaterial } from 'three';
 
 
 const MODELS_BASEPATH = `${process.env.PUBLIC_URL}/models`
 const TEXTURE_BASEPATH = `../assets/img`
 
-/* const textureVector = [
-  new TextureLoader().load(`${TEXTURE_BASEPATH}/bridge.png`),
-  new TextureLoader().load(`${TEXTURE_BASEPATH}/wheel_bridge.png`),
-  new TextureLoader().load(`${TEXTURE_BASEPATH}/windshield.png`),
-] */
 
-const colorRamp = new TextureLoader().load(`${TEXTURE_BASEPATH}/threeTone.png`)
-colorRamp.minFilter = NearestFilter
-colorRamp.magFilter = NearestFilter
-
-export default function Model(props) {
+export default function KanedaMoto(props) {
 
   const group = useRef()
   const { nodes, materials, animations } = useGLTF(`${MODELS_BASEPATH}/only_kaneda_moto.gltf`)
   const { actions } = useAnimations(animations, group)
 
 
-  const mainMaterial = new MeshToonMaterial({
+  const mainMaterial = new MeshStandardMaterial({
     color: 0xFF1919,
-    gradientMap: colorRamp,
+  })
+  const black = new MeshStandardMaterial({
+    color: 0x000000,
+  })
+  const darkRed = new MeshStandardMaterial({
+    color: 0x46231C,
+  })
+  const gray = new MeshStandardMaterial({
+    color: 0x849294,
+  })
+  const darkGray = new MeshStandardMaterial({
+    color: 0x141214,
+  })
+  const skinSeat = new MeshStandardMaterial({
+    color: 0x683C20,
+  })
+  const orange = new MeshStandardMaterial({
+    color: 0xD9753B,
   })
 
-  const glassMaterial = new MeshToonMaterial({
-    color: 0x000000,
-    gradientMap: colorRamp,
+  const glassMaterial = new MeshStandardMaterial({
+    color: 0x636363,
     transparent: true,
     opacity: 0.5
   })
@@ -57,21 +60,21 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.Cylinder010.geometry}
-            material={materials['Scocca rossa']}
+            material={mainMaterial}
           />
           <mesh
             name="Cylinder010_1"
             castShadow
             receiveShadow
             geometry={nodes.Cylinder010_1.geometry}
-            material={materials.black}
+            material={black}
           />
           <mesh
             name="cosa_per_elettricità001"
             castShadow
             receiveShadow
             geometry={nodes.cosa_per_elettricità001.geometry}
-            material={materials['metallo per cerchione']}
+            material={gray}
           />
         </group>
         <group name="k_manubrio" position={[-0.227, -0.01, -0.147]}>
@@ -80,7 +83,7 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.model_16001.geometry}
-            material={materials['metallo scuro']}
+            material={darkGray}
           />
           <mesh
             name="model_16001_1"
@@ -108,28 +111,28 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.model_16001_4.geometry}
-            material={materials['Scocca rossa.test.001']}
+            material={mainMaterial}
           />
           <mesh
             name="model_16001_5"
             castShadow
             receiveShadow
             geometry={nodes.model_16001_5.geometry}
-            material={materials.manubri}
+            material={darkRed}
           />
           <mesh
             name="model_16001_6"
             castShadow
             receiveShadow
             geometry={nodes.model_16001_6.geometry}
-            material={materials['red.scuro']}
+            material={darkRed}
           />
           <mesh
             name="model_16001_7"
             castShadow
             receiveShadow
             geometry={nodes.model_16001_7.geometry}
-            material={materials['luci laterali']}
+            material={orange}
           />
           <mesh
             name="buttone"
@@ -193,21 +196,21 @@ export default function Model(props) {
               castShadow
               receiveShadow
               geometry={nodes.Sphere.geometry}
-              material={materials['Scocca rossa cerchione']}
+              material={mainMaterial}
             />
             <mesh
               name="Sphere_1"
               castShadow
               receiveShadow
               geometry={nodes.Sphere_1.geometry}
-              material={materials.black}
+              material={black}
             />
             <mesh
               name="k_cerchione"
               castShadow
               receiveShadow
               geometry={nodes.k_cerchione.geometry}
-              material={materials['metallo per cerchione']}
+              material={gray}
               position={[0, -0.006, 0]}
             />
           </group>
@@ -224,7 +227,7 @@ export default function Model(props) {
           castShadow
           receiveShadow
           geometry={nodes.k_manubrio_scocca.geometry}
-          material={materials['red.scuro']}
+          material={darkRed}
           position={[-0.227, -0.01, -0.147]}
         />
         <group name="k_manubrio_luce" position={[-0.227, -0.01, -0.147]}>
@@ -233,7 +236,7 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.model_16003.geometry}
-            material={materials['red.scuro']}
+            material={darkRed}
           />
           <mesh
             name="model_16003_1"
@@ -260,7 +263,7 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.Cylinder008_1.geometry}
-            material={materials['xrender.001']}
+            material={mainMaterial}
           />
           <mesh
             name="Cylinder008_2"
@@ -274,21 +277,21 @@ export default function Model(props) {
             castShadow
             receiveShadow
             geometry={nodes.Cylinder008_3.geometry}
-            material={materials['luce.retro.001']}
+            material={orange}
           />
           <mesh
             name="Cylinder008_4"
             castShadow
             receiveShadow
             geometry={nodes.Cylinder008_4.geometry}
-            material={materials['sedile di pelle.001']}
+            material={skinSeat}
           />
           <mesh
             name="Cylinder008_5"
             castShadow
             receiveShadow
             geometry={nodes.Cylinder008_5.geometry}
-            material={materials['Scocca rossa.002']}
+            material={mainMaterial}
           />
         </group>
       </group>

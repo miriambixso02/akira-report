@@ -3,24 +3,27 @@ import { Suspense } from "react"
 import { Loader, OrbitControls } from "@react-three/drei"
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
+import Zoom from 'react-medium-image-zoom'
+import { Leva } from 'leva'
 
 
-
+import "react-medium-image-zoom/dist/styles.css";
 
 import Collapse from "../components/collapse"
-import Model from "../components/model"
+import KanedaMoto from "../components/motoKaneda"
+import JokerMoto from "../components/motoJoker"
 import Lights from "../components/lights"
 import Slideshow from "../components/slideshow"
 
-import refCapelli from "../assets/img/capelli_reference.png"
-import curvePanelCapelli from "../assets/img/capelli_curve_panel.png"
-import proxiesNodes from "../assets/img/proxies_nodes.png"
-import proxiesVw01 from "../assets/img/proxies_vw_01.png"
+import refCapelli from "../assets/img/prod/capelli/capelli_reference.png"
+import curvePanelCapelli from "../assets/img/prod/capelli/capelli_curve_panel.png"
+import proxiesNodes from "../assets/img/prod/proxies/proxies_nodes.png"
+import proxiesVw01 from "../assets/img/prod/proxies/proxies_vw_01.png"
 import allDisplay from "../assets/video/all_display.mp4"
-import jokerLight from "../assets/img/original_joker_wronglight.png"
-import streetMaterial from "../assets/img/material_strada.png"
-import wheelMaterial from "../assets/img/material_ruota.png"
-import motoMaterial from "../assets/img/material_scocca_kaneda.png"
+import jokerLight from "../assets/img/prod/original_joker_wronglight.png"
+import streetMaterial from "../assets/img/prod/materiali/material_strada.png"
+import wheelMaterial from "../assets/img/prod/materiali/material_ruota.png"
+import motoMaterial from "../assets/img/prod/materiali/material_scocca_kaneda.png"
 
 
 const textures = {}
@@ -100,22 +103,23 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <Canvas class="canvas">
+                {/* <Leva
+                  collapsed
 
+                /> */}
                 <Lights />
                 <Suspense fallback={<Loader />}>
-                  <Model
-
-                  />
-
+                  <KanedaMoto />
                 </Suspense>
-
                 <OrbitControls
                   autoRotate={true}
-                  maxDistance={6}
+                  maxDistance={5}
                   minDistance={1}
                 />
               </Canvas>
+
             </div>
+
           </div>
 
           <div class="row section">
@@ -128,16 +132,6 @@ export default function Production() {
                 <span class="bold">Corpi dei personaggi:</span> &egrave; stato creato un manichino di partenza in t-pose seguendo il metodo proposto in classe, in cui, usando delle reference per la visione dall&apos;alto, di fronte e laterale, si andava a modificare un cubo suddiviso in tante facce per ricostruire la forma seguendo il perimetro della figura. Le mani e i piedi sono stati realizzati in un file separato, mantenendo, per&ograve;, lo stesso numero di edges per collegarli al corpo principale e unirli con join (CTRL+J). A partire dal manichino standard sono state modificate le proporzioni per ottenere le dimensioni corrette dei personaggi.
               </p>
 
-              {/*    <div class="row">
-                <div class="column column-25"></div>
-                <div class="column caption column-offset-10">
-                  <Slideshow img={ref} />
-                  <p>
-                    Moodboard composte di reference.
-                  </p>
-                </div>
-              </div> */}
-
               <p>
                 <span class="bold">Testa:</span> si &egrave; ottenuta estruendo i punti a partire da una reference della testa del personaggio. In seguito, sono stati applicati i modificatori mirror e subdivision surface. Una particolarit&agrave; della faccia &egrave; il fatto che la mesh attorno alla bocca &egrave; composta principalmente da triangoli, in maniera tale che in fase di inserimento dei materiali e delle luci, non si venissero a formare delle ombre non volute.
               </p>
@@ -146,15 +140,6 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=uptuXWNWpk0" target="blank">How to Make Anime FACE in Blender Explained! + Custom Shadows</a>
                 </em></p>
               </blockquote>
-              {/* <div class="row">
-                <div class="column column-25"></div>
-                <div class="column caption column-offset-10">
-                  <Slideshow img={ref} />
-                  <p>
-                    Moodboard composte di reference.
-                  </p>
-                </div>
-              </div> */}
 
               <p>
                 <span class="bold">Capelli:</span> utilizzando le curve, si &egrave; andato a creare delle ciocche di capelli stilizzati, ricavate a partire dal cerchio, la cui forma e spessore erano dettate da una curva chiusa.
@@ -165,8 +150,12 @@ export default function Production() {
                 </em></p>
               </blockquote>
               <div class="row images">
-                <img src={refCapelli} alt="reference capelli"></img>
-                <img src={curvePanelCapelli} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+                <Zoom>
+                  <img src={refCapelli} alt="reference capelli"></img>
+                </Zoom>
+                <Zoom>
+                  <img src={curvePanelCapelli} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+                </Zoom>
               </div>
               <div class="caption">
                 <p>
@@ -183,7 +172,7 @@ export default function Production() {
               </p>
               <blockquote>
                 <p><em><span class="bold">Source:</span>
-                  <br /><a href="https://github.com/bnpr/Abnormal " target="blank">Abnormal add-on</a>
+                  <br /><a href="https://github.com/bnpr/Abnormal" target="blank">Abnormal add-on</a>
                 </em></p>
               </blockquote>
             </div>
@@ -203,10 +192,14 @@ export default function Production() {
               </p>
 
               <div class="row images">
-                <img src={proxiesNodes} alt="Node proxies"></img>
+                <Zoom>
+                  <img src={proxiesNodes} alt="Node proxies"></img>
+                </Zoom>
               </div>
               <div class="row images">
-                <img src={proxiesVw01} alt="Viewport proxies"></img>
+                <Zoom>
+                  <img src={proxiesVw01} alt="Viewport proxies"></img>
+                </Zoom>
               </div>
               <div class="caption">
                 <p>
@@ -245,7 +238,9 @@ export default function Production() {
                 Al fine di mantenere uno stile anime con campiture piatte, sono state usate, in generale, nello shader editor delle color ramp con impostazione constant che gestivano i colori e le ombre. Per aggiungervi delle texture o caratteristiche particolari (es. pattern procedurali) &egrave; stato usato il mix shader.
               </p>
               <div class="row images">
-                <img src={motoMaterial} alt="materiale moto"></img>
+                <Zoom>
+                  <img src={motoMaterial} alt="materiale moto"></img>
+                </Zoom>
               </div>
               <div class="caption">
                 <p>
@@ -285,7 +280,9 @@ export default function Production() {
                 <span class="bold">Ruota:</span> utilizzando la brick texture come bump e modificandone i parametri si &egrave; ottenuto un materiale che presentava le linee verticali delle scanalature della ruota.
               </p>
               <div class="row images">
-                <img src={wheelMaterial} alt="materiale strada"></img>
+                <Zoom>
+                  <img src={wheelMaterial} alt="materiale strada"></img>
+                </Zoom>
               </div>
               <div class="caption">
                 <p>
@@ -298,7 +295,9 @@ export default function Production() {
               </p>
 
               <div class="row images">
-                <img src={streetMaterial} alt="materiale strada"></img>
+                <Zoom>
+                  <img src={streetMaterial} alt="materiale strada"></img>
+                </Zoom>
               </div>
               <div class="caption">
                 <p>
@@ -328,7 +327,6 @@ export default function Production() {
               </p>
               <div class="row images">
                 <img src={jokerLight} alt="jokerLight"></img>
-
               </div>
               <div class="caption">
                 <p>

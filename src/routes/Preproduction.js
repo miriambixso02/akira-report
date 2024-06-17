@@ -4,10 +4,10 @@ import ReactPlayer from 'react-player'
 import Collapse from "../components/collapse"
 import Slideshow from "../components/slideshow"
 
-import stb1 from "../assets/img/akira_storyboard-01.svg"
-import stb2 from "../assets/img/akira_storyboard-02.svg"
-import refCharacters from "../assets/img/ref_characters.png"
-import refRender from "../assets/img/ref_render.png"
+import stb1 from "../assets/img/preprod/akira_storyboard-01.svg"
+import stb2 from "../assets/img/preprod/akira_storyboard-02.svg"
+import refCharacters from "../assets/img/preprod/ref_characters.png"
+import refRender from "../assets/img/preprod/ref_render.png"
 import original from "../assets/video/original_video_ref.mp4"
 
 const ref = [refCharacters, refRender]

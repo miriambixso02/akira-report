@@ -9,8 +9,8 @@ const Lights = forwardRef((props, ref) => {
   return (
     <>
       <hemisphereLight
-        intensity={Math.PI}
-        position={[1, 1, 1]}
+        intensity={Math.PI / 2.5}
+        position={[0, 0, -1]}
         scale={5}
         rotation={[Math.PI / 4, Math.PI / 5, Math.PI / 4]}
         args={[0xffffff, 0xffffff, 1.0]}
@@ -18,9 +18,9 @@ const Lights = forwardRef((props, ref) => {
         groundColor={0xcbc1b2}
       />
       <pointLight
-        position={[0, 0]}
+        position={[-1, 1.5, 1.5]}
         decay={0.8}
-        intensity={1}
+        intensity={1.5}
         castShadow
       />
     </>

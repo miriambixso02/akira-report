@@ -1,7 +1,6 @@
 import Collapse from "../components/collapse"
 
-import renderParam01 from "../assets/img/scene_param_01.png"
-import renderParam02 from "../assets/img/scene_param_02.png"
+
 
 export default function Postproduction() {
 
@@ -17,7 +16,7 @@ export default function Postproduction() {
           <div class="column column-25"> </div>
           <div class="column column-offset-10">
             <p>
-              La postproduction è il momento successivo alla production e consiste nell’andare a organizzare e modificare alcuni parametri dei video preparati durante la produzione degli stessi. Questa fase avviene dopo il rendering dei video 3d e consiste nell’aggiustare l’aspetto del cortometraggio finale. Essa è composta in genere da montaggio; color correction...
+              La postproduzione &egrave; il momento successivo alla production e consiste nell&apos;organizzazione e modifica di alcuni parametri dei video preparati durante la produzione. In questa fase viene aggiunta anche la componente audio.
             </p>
           </div>
         </div>
@@ -29,9 +28,13 @@ export default function Postproduction() {
             <div class="column column-25"></div>
             <div class="column column-offset-10">
               <p>
-                yaaas
+                Usando l&apos;area di lavoro di Blender per il compositing, si &egrave; fatto il set up di due nodi input per i layerview. Quello inferiore definiva la quasi totalit&agrave; della scena; quello superiore era adibito alla visualizzazione della grease pencil, del vetro della moto e degli occhiali di Kaneda, oltre che del bloom. Questo passaggio intermedio &egrave; servito per evitare che la grease pencil venisse nascosta dal materiale del vetro nel render finale.
               </p>
-
+              <blockquote>
+                <p><em><span class="bold">Tutorial:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=dZ36etj39Ko" target="blank">Blender - Render Separate Grease Pencil / Ink Layer Pass</a>
+                </em></p>
+              </blockquote>
 
             </div>
           </div>
@@ -44,18 +47,21 @@ export default function Postproduction() {
             <div class="column column-25"></div>
             <div class="column column-offset-10">
               <p>
-                Nel pannello di render sono state impostate le seguenti caratteristiche per assicurare il corretto funzionamento della color ramp e delle luci (bloom):
+                Nel pannello di render sono state impostate le seguenti caratteristiche per assicurare il corretto funzionamento della color ramp e delle luci (<span class="italics">bloom</span>):
               </p>
 
               <div class="row images">
-                <img src={renderParam01} alt="renderParam01"></img>
-                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+                {/* <img src={renderParam01} alt="renderParam01"></img>
+                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img> */}
               </div>
               <div class="caption">
                 <p>
                   Parametri per il render.
                 </p>
               </div>
+              <p>
+                Inoltre, per le scene particolarmente ravvicinate, come i primi piani e i mezzi busti, sono stati modificati i parametri per emulare al meglio la scena originale. Un esempio &egrave; dato dalle scene delle motociclette frontali, in cui il bloom &egrave; stato ridotto (<span class="italics">radius e threshold</span>) per rispondere alle esigenze dei singoli shot.
+              </p>
             </div>
           </div>
         </Collapse>

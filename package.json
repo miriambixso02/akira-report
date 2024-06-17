@@ -6,6 +6,7 @@
     "@react-three/gltfjsx": "^4.3.4",
     "@react-three/postprocessing": "^2.16.2",
     "@types/three": "^0.158.0",
+    "leva": "^0.9.35",
     "milligram": "^1.4.1",
     "react": "^18.2.0",
     "react-collapsed": "^4.1.2",
