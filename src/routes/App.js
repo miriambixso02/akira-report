@@ -17,7 +17,7 @@ export default function App() {
           <div class="row">
             <div class="column column-10"></div>
             <div class="column">
-              <h1>Akira cortometraggio</h1>
+              <h1>Akira 3D</h1>
 
               <ReactPlayer
                 url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
@@ -27,6 +27,9 @@ export default function App() {
                 playsinline={true}
                 onReady={onLoadedData}
               />
+
+              <p>AKIRA 3D &egrave; una rielaborazione dell&apos;omonimo anime per il corso di Computer Animation del Politecnico di Milano, ispirato dalla nostra passione per il celebre film. Il sito documenta l&apos;intero processo, dalla concezione iniziale al rendering finale. La progettazione ha incluso la raccolta di reference, sceneggiatura, storyboard, modellazione, animazione e post-produzione.
+              </p>
 
               <ul>
                 <li>Bissoli Miriam,</li>

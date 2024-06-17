@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react"
+import Zoom from 'react-medium-image-zoom'
 
 const delay = 3000;
 
@@ -39,7 +40,9 @@ export default function Slideshow({ img }) {
             key={index}
             style={{ backgroundColor }}
           >
-            <img src={img[index]} ></img>
+            <Zoom>
+              <img src={img[index]} ></img>
+            </Zoom>
           </div>
         ))}
       </div>

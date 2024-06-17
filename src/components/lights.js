@@ -9,7 +9,7 @@ const Lights = forwardRef((props, ref) => {
   return (
     <>
       <hemisphereLight
-        intensity={Math.PI / 2.5}
+        intensity={Math.PI}
         position={[0, 0, -1]}
         scale={5}
         rotation={[Math.PI / 4, Math.PI / 5, Math.PI / 4]}

@@ -4,8 +4,6 @@ import { Loader, OrbitControls } from "@react-three/drei"
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
 import Zoom from 'react-medium-image-zoom'
-import { Leva } from 'leva'
-
 
 import "react-medium-image-zoom/dist/styles.css";
 
@@ -19,22 +17,45 @@ import refCapelli from "../assets/img/prod/capelli/capelli_reference.png"
 import curvePanelCapelli from "../assets/img/prod/capelli/capelli_curve_panel.png"
 import proxiesNodes from "../assets/img/prod/proxies/proxies_nodes.png"
 import proxiesVw01 from "../assets/img/prod/proxies/proxies_vw_01.png"
+import proxiesVw02 from "../assets/img/prod/proxies/proxies_vw_02.png"
+import proxiesVw03 from "../assets/img/prod/proxies/proxies_vw_03.png"
 import allDisplay from "../assets/video/all_display.mp4"
 import jokerLight from "../assets/img/prod/original_joker_wronglight.png"
 import streetMaterial from "../assets/img/prod/materiali/material_strada.png"
 import wheelMaterial from "../assets/img/prod/materiali/material_ruota.png"
 import motoMaterial from "../assets/img/prod/materiali/material_scocca_kaneda.png"
+import kanedaFront from "../assets/img/prod/characters/kaneda/bg2.png"
+import kanedaBack from "../assets/img/prod/characters/kaneda/bg4.png"
+import kanedaSide from "../assets/img/prod/characters/kaneda/bg6.png"
+import jokerFront from "../assets/img/prod/characters/joker/bg1.png"
+import jokerBack from "../assets/img/prod/characters/joker/bg3.png"
+import jokerSide from "../assets/img/prod/characters/joker/bg5.png"
+import kanedaGiacca from "../assets/img/prod/viewport/kaneda_giacca.png"
+import normali from "../assets/img/prod/viewport/normali.png"
+import head01 from "../assets/img/prod/head/head01.png"
+import head02 from "../assets/img/prod/head/head02.png"
+import head03 from "../assets/img/prod/head/head03.png"
+import head04 from "../assets/img/prod/head/head04.png"
+import head05 from "../assets/img/prod/head/head05.png"
+import inverseK from "../assets/img/prod/head/head05.png"
 
 
-const textures = {}
+const head = [head01, head02, head03, head04, head05]
+const proxies = [proxiesVw01, proxiesVw02, proxiesVw03]
+const kanedaPose = [kanedaFront, kanedaBack, kanedaSide]
+const jokerPose = [jokerSide, jokerBack, jokerFront]
 
 
 export default function Production() {
 
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [motoShown, setMotoShown] = useState(0);
   const onLoadedData = () => {
     setIsVideoLoaded(true);
   };
+  const toggleMoto = () => {
+    setMotoShown(motoShown === 0 ? 1 : 0)
+  }
 
   // TODO: add slideshow
   // TODO: add scene lights
@@ -90,7 +111,7 @@ export default function Production() {
             <div class="column column-offset-10">
               <h3>Modellazione moto</h3>
               <p>
-                Seguendo l&apos;outline delle reference raccolte, sono state estruse le forme geometriche di base che compongono le moto. Per&ograve;, &egrave; stato necessario ridisegnare le reference per il fronte e il retro della moto di Joker perch&eacute; le immagini online non erano abbastanza fedeli all&apos;effettiva moto presente nel video originale. Successivamente, si &egrave; passati alla modellazione dei singoli componenti attraverso anche l&apos;uso di diversi modifiers e il lavoro &egrave; stato dimezzato usando il modificatore mirror. Per stondare gli spigoli duri della mesh, sono stati eseguiti dei bevel. Inoltre, sono state aggiustate le dimensioni della scocca di metallo collegata al parabrezza della moto di Kaneda con un modificatore lattice. Per la moto di Joker, i tubi di scappamento sono stati realizzati attraverso le curve di B&eacute;ziers, il cui spessore &egrave; stato gestito modificando il bevel della curva.
+                Seguendo l&apos;outline delle reference raccolte, sono state estruse le forme geometriche di base che compongono le moto. Per&ograve;, &egrave; stato necessario ridisegnare le reference per il fronte e il retro della moto di Joker perch&eacute; le immagini online non erano abbastanza fedeli all&apos;effettiva moto presente nel video originale. Successivamente, si &egrave; passati alla modellazione dei singoli componenti attraverso anche l&apos;uso di diversi modifiers e il lavoro &egrave; stato dimezzato usando il modificatore <span class="italics">mirror</span>. Per stondare gli spigoli duri della mesh, sono stati eseguiti dei bevel. Inoltre, sono state aggiustate le dimensioni della scocca di metallo collegata al parabrezza della moto di Kaneda con un modificatore lattice. Per la moto di Joker, i tubi di scappamento sono stati realizzati attraverso le curve di B&eacute;ziers, il cui spessore &egrave; stato gestito modificando il bevel della curva.
               </p>
             </div>
           </div>
@@ -103,13 +124,9 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <Canvas class="canvas">
-                {/* <Leva
-                  collapsed
-
-                /> */}
                 <Lights />
                 <Suspense fallback={<Loader />}>
-                  <KanedaMoto />
+                  {motoShown === 0 ? <KanedaMoto /> : <JokerMoto />}
                 </Suspense>
                 <OrbitControls
                   autoRotate={true}
@@ -120,6 +137,12 @@ export default function Production() {
 
             </div>
 
+          </div>
+          <div class="row section">
+            <div class="column column-25"></div>
+            <div class="column column-offset-10">
+              <button onClick={toggleMoto}>Switch Moto</button>
+            </div>
           </div>
 
           <div class="row section">
@@ -133,14 +156,19 @@ export default function Production() {
               </p>
 
               <p>
-                <span class="bold">Testa:</span> si &egrave; ottenuta estruendo i punti a partire da una reference della testa del personaggio. In seguito, sono stati applicati i modificatori mirror e subdivision surface. Una particolarit&agrave; della faccia &egrave; il fatto che la mesh attorno alla bocca &egrave; composta principalmente da triangoli, in maniera tale che in fase di inserimento dei materiali e delle luci, non si venissero a formare delle ombre non volute.
+                <span class="bold">Testa:</span> si &egrave; ottenuta estruendo i punti a partire da una reference della testa del personaggio. In seguito, sono stati applicati i modificatori <span class="italics">mirror</span> e <span class="italics">subdivision surface</span>. Una particolarit&agrave; della faccia &egrave; il fatto che la mesh attorno alla bocca &egrave; composta principalmente da triangoli, in maniera tale che in fase di inserimento dei materiali e delle luci, non si venissero a formare delle ombre non volute.
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=uptuXWNWpk0" target="blank">How to Make Anime FACE in Blender Explained! + Custom Shadows</a>
                 </em></p>
               </blockquote>
-
+              <Slideshow img={head} />
+              <div class="caption">
+                <p>
+                  Fasi di lavorazione della faccia di Kaneda.
+                </p>
+              </div>
               <p>
                 <span class="bold">Capelli:</span> utilizzando le curve, si &egrave; andato a creare delle ciocche di capelli stilizzati, ricavate a partire dal cerchio, la cui forma e spessore erano dettate da una curva chiusa.
               </p>
@@ -164,17 +192,36 @@ export default function Production() {
               </div>
 
               <p>
-                <span class="bold">Vestiti:</span> a partire da alcuni cubi disposti secondo le reference delle immagini del film, si &egrave; applicato un subdivision surface e si &egrave; andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione pi&ugrave; piccoli. Il tutto &egrave; stato fatto utilizzando il dynamic topology.
+                <span class="bold">Vestiti:</span> a partire da alcuni cubi disposti secondo le reference delle immagini del film, si &egrave; applicato un <span class="italics">subdivision surface</span> e si &egrave; andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione pi&ugrave; piccoli. Il tutto &egrave; stato fatto utilizzando il <span class="italics">dynamic topology</span>.
               </p>
+              <div class="row images">
+                <Zoom>
+                  <img src={kanedaGiacca} alt="Giacca di Kaneda"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Giacca di Kaneda.
+                </p>
+              </div>
 
-              <p>
-                <span class="bold">Regolazione delle normali:</span> usando l&apos;add-on Abnormal (versione 1.1.2) si “sferizzano” le normali per ottenere uno shading pi&ugrave; soft.
-              </p>
+
+              <span class="bold">Regolazione delle normali:</span> usando l&apos;add-on Abnormal (versione 1.1.2) si “sferizzano” le normali per ottenere uno shading pi&ugrave; soft.
               <blockquote>
                 <p><em><span class="bold">Source:</span>
                   <br /><a href="https://github.com/bnpr/Abnormal" target="blank">Abnormal add-on</a>
                 </em></p>
               </blockquote>
+              <div class="row images">
+                <Zoom>
+                  <img src={normali} alt="normali"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Viewport con normali e Abnormal add-on attivi.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -187,8 +234,8 @@ export default function Production() {
                 Nella clip selezionata, solo alcuni frame presentano degli sfondi, mentre nel resto del video il background &egrave; nero. Per il fondale nella prima e ultima inquadratura &egrave; stata utilizzata l&apos;immagine originale dello sfondo del video e, per ottenere un effetto di parallasse simile a quello originale, essa &egrave; stata divisa su due piani. Questa scelta ha permesso di mantenere una maggiore fedelt&agrave; con la reference e ridurre il peso di calcolo per il rendering.
                 <br />
                 <br />
-                Per ottenere una fila di lampioni, i cespugli e il guardrail si &egrave; utilizzato il modificatore array
-                (<span class="italics">Fit type: fixed count; Factor X: 1.0</span>). Per non appesantire la scena nella viewport sono state create delle proxies attraverso i geometry nodes. Infine, per quanto riguarda i cespugli, essi sono stati realizzati a partire da un parallelepipedo a cui &egrave; stato applicato un subdivide ed &egrave; stato scolpito con inflate e tagliato alle estremit&agrave;, al fine di ottenere dei cespugli seamless nel momento in cui venivano ripetuti per mezzo del modificatore array.
+                Per ottenere una fila di lampioni, i cespugli e il guardrail si &egrave; utilizzato il modificatore <span class="italics">array</span>
+                (<span class="italics">Fit type: fixed count; Factor X: 1.0</span>). Per non appesantire la scena nella viewport sono state create delle <span class="italics">proxies</span> attraverso i geometry nodes. Infine, per quanto riguarda i cespugli, essi sono stati realizzati a partire da un parallelepipedo a cui &egrave; stato applicato un <span class="italics">subdivide</span> ed &egrave; stato scolpito con inflate e tagliato alle estremit&agrave;, al fine di ottenere dei cespugli seamless nel momento in cui venivano ripetuti per mezzo del modificatore array.
               </p>
 
               <div class="row images">
@@ -196,14 +243,12 @@ export default function Production() {
                   <img src={proxiesNodes} alt="Node proxies"></img>
                 </Zoom>
               </div>
-              <div class="row images">
-                <Zoom>
-                  <img src={proxiesVw01} alt="Viewport proxies"></img>
-                </Zoom>
-              </div>
+
+              <Slideshow img={proxies} />
+
               <div class="caption">
                 <p>
-                  Scena con gli elementi influenzati dal modificatore array e le proxies.
+                  Scena con gli elementi influenzati dal modificatore <span class="italics">array</span> e le <span class="italics">proxies</span>.
                 </p>
               </div>
             </div>
@@ -311,6 +356,25 @@ export default function Production() {
 
             </div>
           </div>
+
+          <div class="row">
+            <div class="column column-25"></div>
+            <div class="column caption column-offset-10">
+              <Slideshow img={kanedaPose} />
+              <p>
+                Kaneda in T-pose.
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="column column-25"></div>
+            <div class="column caption column-offset-10">
+              <Slideshow img={jokerPose} />
+              <p>
+                Joker in T-pose.
+              </p>
+            </div>
+          </div>
         </Collapse>
 
 
@@ -395,7 +459,7 @@ export default function Production() {
               </blockquote>
 
               <p>
-                Il rig dei personaggi &egrave; stato ottenuto grazie all&apos;add-on di Blender Rigify. Attraverso il metarig e il weight paint, i bones sono stati imparentati al corpo dei personaggi. Inoltre, &egrave; stato modificato il peso del weight paint del metarig perch&eacute;, avendo una mesh molto complessa, l&apos;auto weight non era in grado di garantire il corretto movimento delle parti.</p>
+                Il rig dei personaggi &egrave; stato ottenuto grazie all&apos;add-on di Blender Rigify. Attraverso il <span class="italic">metarig</span> e il weight paint, i bones sono stati imparentati al corpo dei personaggi. Inoltre, &egrave; stato modificato il peso del weight paint del <span class="italic">metarig</span> perch&eacute;, avendo una mesh molto complessa, l&apos;auto weight non era in grado di garantire il corretto movimento delle parti.</p>
 
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -406,7 +470,7 @@ export default function Production() {
               </blockquote>
 
               <p>
-                Per le braccia e le gambe dei personaggi, sono stati creati bones aggiuntivi per poter animare gli arti con la cinematica inversa. Un esempio importante &egrave; rappresentato dalle mani dei personaggi, le quali sono posizionate sul manubrio delle loro moto. Inoltre, per mantenerle ancorate ad esso, &egrave; stato aggiunto un constraint child of relativo al manubrio.
+                Per le braccia e le gambe dei personaggi, sono stati creati bones aggiuntivi per poter animare gli arti con la cinematica inversa. Un esempio importante &egrave; rappresentato dalle mani dei personaggi, le quali sono posizionate sul manubrio delle loro moto. Inoltre, per mantenerle ancorate ad esso, &egrave; stato aggiunto un constraint <span class="italics">child of</span> relativo al manubrio.
               </p>
 
               <blockquote>
@@ -415,6 +479,18 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=Pt3-mHBCoQk" target="blank">Blender 2.8 Inverse Kinematics In 2 Minutes!</a>
                 </em></p>
               </blockquote>
+
+              <div class="row images">
+                <Zoom>
+                  <img src={inverseK} alt="cinematica inversa"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Materiale della strada.
+                </p>
+              </div>
+
               <p>
                 Per l&apos;animazione della faccia, invece di applicare il rig, si &egrave; deciso di optare per l&apos;uso di shape keys, poich&eacute; le espressioni facciali dei personaggi sono poche e spesso statiche.
               </p>
@@ -457,10 +533,10 @@ export default function Production() {
                 </em></p>
               </blockquote>
               <p>
-                Le scene 9 e 10 presentavano una soggettiva prima dal punto di vista di Joker e poi dal punto di vista di Kaneda. In esse, si potevano vedere le moto dell&apos;avversario che in lontananza si avvicinavano sempre di pi&ugrave;. La luce del fanale delle moto, per&ograve;, non si &egrave; ottenuta dalla moto stessa, ma &egrave; stato necessario aggiungere una luce spotlight di supporto che si proiettava sulla strada. In seguito, &egrave; stato animato il movimento di questa luce e, attraverso il constraint child of, la moto &egrave; stata collegata al movimento della spotlight. Inoltre, per mantenere la coerenza delle posizioni del video originale, la strada &egrave; stata leggermente inclinata e applicato il constraint floor alla moto in movimento.
+                Le scene 9 e 10 presentavano una soggettiva prima dal punto di vista di Joker e poi dal punto di vista di Kaneda. In esse, si potevano vedere le moto dell&apos;avversario che in lontananza si avvicinavano sempre di pi&ugrave;. La luce del fanale delle moto, per&ograve;, non si &egrave; ottenuta dalla moto stessa, ma &egrave; stato necessario aggiungere una luce spotlight di supporto che si proiettava sulla strada. In seguito, &egrave; stato animato il movimento di questa luce e, attraverso il constraint <span class="italics">child of</span>, la moto &egrave; stata collegata al movimento della spotlight. Inoltre, per mantenere la coerenza delle posizioni del video originale, la strada &egrave; stata leggermente inclinata e applicato il constraint floor alla moto in movimento.
               </p>
               <p>
-                Per la scena 14, dato il movimento complesso della caduta, si &egrave; prima realizzato il blocking della moto. Successivamente, si &egrave; affinato il movimento ruotando i singoli bone del rig della moto quando necessario. Attraverso il constraint child of, il corpo di Joker &egrave; stato collegato al movimento della moto, permettendo di regolarne l&apos;influenza per gestire lo stacco dalla moto. Successivamente, si &egrave; proceduto con il blocking di Joker e il successivo raffinamento dei movimenti. Per ottenere un risultato ottimale, sono stati creati molti keyframe, i quali sono stati poi puliti rimuovendo quelli non necessari e modificando l&apos;interpolazione (<span class="italics">quadratic easing</span>) di quelli rimasti.
+                Per la scena 14, dato il movimento complesso della caduta, si &egrave; prima realizzato il blocking della moto. Successivamente, si &egrave; affinato il movimento ruotando i singoli bone del rig della moto quando necessario. Attraverso il constraint <span class="italics">child of</span>, il corpo di Joker &egrave; stato collegato al movimento della moto, permettendo di regolarne l&apos;influenza per gestire lo stacco dalla moto. Successivamente, si &egrave; proceduto con il blocking di Joker e il successivo raffinamento dei movimenti. Per ottenere un risultato ottimale, sono stati creati molti keyframe, i quali sono stati poi puliti rimuovendo quelli non necessari e modificando l&apos;interpolazione (<span class="italics">quadratic easing</span>) di quelli rimasti.
               </p>
             </div>
           </div>

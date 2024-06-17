@@ -1,4 +1,11 @@
-import Collapse from "../components/collapse"
+import Zoom from 'react-medium-image-zoom'
+import Slideshow from '../components/slideshow'
+
+import Collapse from '../components/collapse'
+
+import compositing from "../assets/img/postprod/compositing/compositing.png"
+import renderParam from "../assets/img/postprod/scene_param/renderParam.png"
+
 
 
 
@@ -35,7 +42,16 @@ export default function Postproduction() {
                   <br /><a href="https://www.youtube.com/watch?v=dZ36etj39Ko" target="blank">Blender - Render Separate Grease Pencil / Ink Layer Pass</a>
                 </em></p>
               </blockquote>
-
+              <div class="row images">
+                <Zoom>
+                  <img src={compositing} alt="compositing"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Pannello di compositing per la scena 15.
+                </p>
+              </div>
             </div>
           </div>
         </Collapse>
@@ -51,17 +67,38 @@ export default function Postproduction() {
               </p>
 
               <div class="row images">
-                {/* <img src={renderParam01} alt="renderParam01"></img>
-                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img> */}
+                <Zoom>
+                  <img src={renderParam} alt="Render param01"></img>
+                </Zoom>
               </div>
-              <div class="caption">
-                <p>
-                  Parametri per il render.
-                </p>
-              </div>
+              <p>
+                Parametri del pannello di rendering.
+              </p>
               <p>
                 Inoltre, per le scene particolarmente ravvicinate, come i primi piani e i mezzi busti, sono stati modificati i parametri per emulare al meglio la scena originale. Un esempio &egrave; dato dalle scene delle motociclette frontali, in cui il bloom &egrave; stato ridotto (<span class="italics">radius e threshold</span>) per rispondere alle esigenze dei singoli shot.
               </p>
+            </div>
+          </div>
+        </Collapse>
+
+        <Collapse
+          name={"Montaggio"}
+        >
+          <div class="row section capsule">
+            <div class="column column-25"></div>
+            <div class="column column-offset-10">
+              <p>
+                Dopo il rendering dei singoli frame come png, essi sono stati uniti per ottenere il video completo, sul software di editing Premiere Pro. Per riuscire a creare una timeline corretta sono stati importati i frame dalle cartelle di rendering come sequenza di immagini.
+              </p>
+
+
+
+              <blockquote>
+                <p><em><span class="bold">Sources:</span>
+                  <br /><a href="https://www.youtube.com/watch?v=CAjtimRClYU" target="blank">Geinoh Yamashirogumi - Kaneda (Akira - Original Motion Picture Soundtrack)
+                  </a>
+                </em></p>
+              </blockquote>
             </div>
           </div>
         </Collapse>

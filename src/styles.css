@@ -71,6 +71,26 @@ h1{
 }.header-nav button:hover{
   background-color: #B5221A;
 }
+.underline {
+  display: inline-block;
+  padding-bottom: 0.01em; 
+  position: relative;
+}
+.underline::before {
+  content: "";
+  position: absolute;
+  right: 30%;
+  bottom: 0%; 
+  width: 0%; 
+  height: 0.1em; 
+  background-color: #f4efde;
+  transition: width 0.25s ease-out;
+}
+.underline:hover::before {  
+  width: 70%;
+  left: 0%; 
+  right: auto;
+}
 
 footer{
   height: 21vh;
