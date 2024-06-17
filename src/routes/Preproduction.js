@@ -32,7 +32,7 @@ export default function Preproduction() {
             <div class="column column-25"> </div>
             <div class="column column-offset-10">
               <p>
-                La preproduction &egrave; il momento precedente alla produzione dei materiali utili per l&apos;animazione di un film. In questa fase si &egrave;: scelto l&apos;argomento del corto a partire da un prodotto multimediale gi&agrave; esistente; definito il soggetto delle vicende inscenate; ricercato le reference stilistiche da seguire; prodotto uno storyboard che rappresentasse le varie inquadrature.
+                La preproduzione &egrave; il momento precedente alla produzione dei materiali utili per l&apos;animazione di un film. In questa fase si &egrave; scelto l&apos;argomento del corto a partire da un prodotto multimediale già esistente, definito il soggetto delle vicende inscenate, ricercato le reference stilistiche da seguire e prodotto uno storyboard che rappresentasse le varie inquadrature.
               </p>
             </div>
           </div>

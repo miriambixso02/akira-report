@@ -1,8 +1,7 @@
-import { Canvas } from "@react-three/fiber"
-import { OrbitControls } from "@react-three/drei"
+import Collapse from "../components/collapse"
 
-
-import Lights from "../components/lights"
+import renderParam01 from "../assets/img/scene_param_01.png"
+import renderParam02 from "../assets/img/scene_param_02.png"
 
 export default function Postproduction() {
 
@@ -22,6 +21,44 @@ export default function Postproduction() {
             </p>
           </div>
         </div>
+
+        <Collapse
+          name={"Compositing"}
+        >
+          <div class="row section capsule">
+            <div class="column column-25"></div>
+            <div class="column column-offset-10">
+              <p>
+                yaaas
+              </p>
+
+
+            </div>
+          </div>
+        </Collapse>
+
+        <Collapse
+          name={"Render"}
+        >
+          <div class="row section capsule">
+            <div class="column column-25"></div>
+            <div class="column column-offset-10">
+              <p>
+                Nel pannello di render sono state impostate le seguenti caratteristiche per assicurare il corretto funzionamento della color ramp e delle luci (bloom):
+              </p>
+
+              <div class="row images">
+                <img src={renderParam01} alt="renderParam01"></img>
+                <img src={renderParam02} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
+              </div>
+              <div class="caption">
+                <p>
+                  Parametri per il render.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Collapse>
       </div>
     </div>
   )
