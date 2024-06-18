@@ -24,6 +24,8 @@ import jokerLight from "../assets/img/prod/original_joker_wronglight.png"
 import streetMaterial from "../assets/img/prod/materiali/material_strada.png"
 import wheelMaterial from "../assets/img/prod/materiali/material_ruota.png"
 import motoMaterial from "../assets/img/prod/materiali/material_scocca_kaneda.png"
+import vetroMaterial from "../assets/img/prod/materiali/material_vetro.png"
+import motoJokerMaterial from "../assets/img/prod/materiali/jokermoto.png"
 import kanedaFront from "../assets/img/prod/characters/kaneda/bg2.png"
 import kanedaBack from "../assets/img/prod/characters/kaneda/bg4.png"
 import kanedaSide from "../assets/img/prod/characters/kaneda/bg6.png"
@@ -37,13 +39,36 @@ import head02 from "../assets/img/prod/head/head02.png"
 import head03 from "../assets/img/prod/head/head03.png"
 import head04 from "../assets/img/prod/head/head04.png"
 import head05 from "../assets/img/prod/head/head05.png"
-import inverseK from "../assets/img/prod/head/head05.png"
+import head06 from "../assets/img/prod/head/head06.png"
+import inverseK from "../assets/img/prod/viewport/manubrio_ik.png"
+import schema_lacci from "../assets/img/prod/altro/schema_lacci.jpg"
+import lacci from "../assets/img/prod/altro/lacci.png"
+import rigJoker from "../assets/img/prod/altro/rig_joker.png"
+import caduta from "../assets/video/joker_caduto.mp4"
+import scintilla01 from "../assets/img/prod/vfx/scintilla01.png"
+import scintilla02 from "../assets/img/prod/vfx/scintilla02.png"
+import scintilla03 from "../assets/img/prod/vfx/scintilla03.png"
+import scintilla04 from "../assets/img/prod/vfx/scintilla04.png"
+import sassolini01 from "../assets/img/prod/vfx/sassolini01.png"
+import sassolini02 from "../assets/img/prod/vfx/sassolini02.png"
+import fumo01 from "../assets/img/prod/vfx/fumo01.png"
+import timeline from "../assets/img/prod/timeline/timeline_s14.png"
+import grease03 from "../assets/img/prod/grease/gp1.png"
+import grease04 from "../assets/img/prod/grease/gp2.png"
+import grease05 from "../assets/img/prod/grease/gp3.png"
+import cloth01 from "../assets/img/prod/cloth/c1.png"
+import cloth02 from "../assets/img/prod/cloth/c2.png"
 
 
-const head = [head01, head02, head03, head04, head05]
+const head = [head01, head02, head03, head04, head05, head06]
 const proxies = [proxiesVw01, proxiesVw02, proxiesVw03]
 const kanedaPose = [kanedaFront, kanedaBack, kanedaSide]
 const jokerPose = [jokerSide, jokerBack, jokerFront]
+const scintilla = [scintilla01, scintilla02]
+const particelle = [scintilla03, scintilla04]
+const sassolini = [sassolini01, sassolini02]
+const grease = [grease03, grease04, grease05]
+const cloth = [cloth01, cloth02]
 
 
 export default function Production() {
@@ -267,6 +292,12 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=xPS3AYe4WJs" target="blank">Experimenting with Blender's Grease Pencil Interpolation</a>
                 </em></p>
               </blockquote>
+              <Slideshow img={grease} />
+              <div class="caption">
+                <p>
+                  Parametri della grease pencil.
+                </p>
+              </div>
             </div>
           </div>
         </Collapse>
@@ -302,7 +333,16 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=g3PR4uzbXjs" target="blank">How to make a parallax shader</a>
                 </em></p>
               </blockquote>
-
+              <div class="row images">
+                <Zoom>
+                  <img src={vetroMaterial} alt="materiale moto"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Materiale del vetro della moto di Kaneda.
+                </p>
+              </div>
               <p>
                 <span class="bold">Schermi:</span> i materiali dei contachilometri sono stati ottenuti andando ad applicarvi un video texture, precedentemente animato in After Effects. Inoltre, &egrave; stato aggiunto un emission per creare l&apos;effetto di illuminazione dato dai led delle scritte. Questo metodo, oltre ad essere stato utilizzato per il display delle moto, &egrave; stato usato anche per il cerchione anteriore della moto di Kaneda, che in una scena si illuminava ruotando su s&eacute; stesso.
               </p>
@@ -336,6 +376,19 @@ export default function Production() {
               </div>
 
               <p>
+                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per  i fari anteriori e posteriori.
+              </p>
+              <div class="row images">
+                <Zoom>
+                  <img src={motoJokerMaterial} alt="moto Joker"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Moto di Joker con i materiali corretti.
+                </p>
+              </div>
+              <p>
                 <span class="bold">Strada:</span> il materiale utilizzato &egrave; stato ottenuto attraverso il mix shader di un video texture realizzato su After Effects e di linee di azione che si generano in base alle sorgenti di luce.
               </p>
 
@@ -350,9 +403,6 @@ export default function Production() {
                 </p>
               </div>
 
-              <p>
-                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per  i fari anteriori e posteriori.
-              </p>
 
             </div>
           </div>
@@ -421,14 +471,25 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=7_loDcu7N8o" target="blank">How to make lightning strike and ground collapse tutorial</a>
                 </em></p>
               </blockquote>
+              <Slideshow img={scintilla} />
+              <div class="caption">
+                <p>
+                  Scintille scena 7.
+                </p>
+              </div>
               <p>
                 Infine, per aggiungere le scintille pi&ugrave; piccole, sono state usate delle particelle il cui emitter era dato dagli oggetti scintilla precedentemente creati. A seconda dell&apos;effetto che si voleva ottenere, ad esse &egrave; stata assegnata una velocit&agrave; iniziale nella direzione del movimento della scintilla.
               </p>
+              <Slideshow img={particelle} />
+              <div class="caption">
+                <p>
+                  Effetto partiicellare scena 15.
+                </p>
+              </div>
               <p>
                 <span class="bold">Polvere:</span> per la scena scena 15 &egrave; stata creata una simulazione di fluidi gassosi a cui &egrave; poi stata attribuita una mesh. Questo &egrave; stato fatto per poter avere sia la casualit&agrave; di un fluido, che si pu&ograve; ottenere attraverso una simulazione, che l&apos;aspetto 2d, ottenuto assegnandogli un materiale apposito. Tuttavia, per avere un maggiore controllo sull&apos;output finale, si &egrave; applicato al fumo in sequenza prima un lattice, poi displacement con custom texture e infine un displacement della texture con noise. Gli emitter del fumo sono stati imparentati alle ruote e al piede di Kaneda.
                 <br />
                 Nello shot 13 e 14, per&ograve;, si &egrave; creato il fumo tramite sculpt mode, per ridurre il calcolo dato dalla simulazione del gas e per avere un risultato più dettagliato e fedele alla reference.
-
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -437,8 +498,24 @@ export default function Production() {
                 </em></p>
               </blockquote>
               <p>
+                <div class="row images">
+                  <Zoom>
+                    <img src={fumo01} alt="fumo"></img>
+                  </Zoom>
+                </div>
+                <div class="caption">
+                  <p>
+                    Prima simulazione di gas per la polvere.
+                  </p>
+                </div>
                 <span class="bold">Sassolini:</span> in alcuni shot delle moto, ci sono dei sassolini che vengono sbalzati via dal passaggio dei veicoli. Questi sono stati realizzati attraverso degli effetti particellari a partire da una collection di sassolini. I sassi pi&ugrave; grossi sono, invece, delle mesh modellate di diversa forma.
               </p>
+              <Slideshow img={sassolini} />
+              <div class="caption">
+                <p>
+                  Sassolini ottenuti con effetto particellare.
+                </p>
+              </div>
             </div>
           </div>
         </Collapse>
@@ -468,7 +545,16 @@ export default function Production() {
                   <br /><a href="https://www.youtube.com/watch?v=4fICQmBEt4Y" target="blank">Blender 2.82: Weight Painting In 5 Minutes </a>
                 </em></p>
               </blockquote>
-
+              <div class="row images">
+                <Zoom>
+                  <img src={rigJoker} alt="shape key lacci"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Joker e moto con il corrispettivo rig.
+                </p>
+              </div>
               <p>
                 Per le braccia e le gambe dei personaggi, sono stati creati bones aggiuntivi per poter animare gli arti con la cinematica inversa. Un esempio importante &egrave; rappresentato dalle mani dei personaggi, le quali sono posizionate sul manubrio delle loro moto. Inoltre, per mantenerle ancorate ad esso, &egrave; stato aggiunto un constraint <span class="italics">child of</span> relativo al manubrio.
               </p>
@@ -487,14 +573,26 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Materiale della strada.
+                  Constraint applicato per mantenere la posizione delle mani sul manubrio.
                 </p>
               </div>
 
               <p>
-                Per l&apos;animazione della faccia, invece di applicare il rig, si &egrave; deciso di optare per l&apos;uso di shape keys, poich&eacute; le espressioni facciali dei personaggi sono poche e spesso statiche.
+                Per l&apos;animazione della faccia, invece di applicare il rig, si &egrave; deciso di optare per l&apos;uso di <span class="italics">shape keys</span>, poich&eacute; le espressioni facciali dei personaggi sono poche e spesso statiche.
               </p>
-
+              <div class="row images">
+                <Zoom>
+                  <img src={schema_lacci} alt="shape key lacci"></img>
+                </Zoom>
+                <Zoom>
+                  <img src={lacci} alt="shape key lacci"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Schema di posizionamento delle <span class="italics">shape key</span> dei lacci.
+                </p>
+              </div>
             </div>
           </div>
         </Collapse>
@@ -514,7 +612,7 @@ export default function Production() {
                 In generale, prima sono state posizionate le camere per le diverse scene: tutte le inquadrature sono statiche, tranne la terza, che ha un tilt verso l&apos;alto, e la quattordicesima, in cui la camera segue il movimento della caduta di Joker. Nella dodicesima, invece, &egrave; presente uno zoom-in.
               </p>
               <p>
-                Dopodich&eacute;, sono stati posizionati i personaggi nella posa corretta, sono state aggiunte le shape key delle facce e successivamente aggiunti gli effetti necessari per le singole scene. Il rig dei personaggi &egrave; stato imparentato al rig della moto corrispondente in maniera tale da seguirne il movimento ed essere influenzato dalla vibrazione del motore della moto. Per ottenere la vibrazione, si &egrave; applicato al rig della moto un modificatore noise sul movimento lungo l&apos;asse z.
+                Dopodich&eacute;, sono stati posizionati i personaggi nella posa corretta, sono state aggiunte le <span class="italics">shape key</span> delle facce e successivamente aggiunti gli effetti necessari per le singole scene. Il rig dei personaggi &egrave; stato imparentato al rig della moto corrispondente in maniera tale da seguirne il movimento ed essere influenzato dalla vibrazione del motore della moto. Per ottenere la vibrazione, si &egrave; applicato al rig della moto un modificatore noise sul movimento lungo l&apos;asse z.
               </p>
               <p>
                 Per l&apos;animazione dei capelli di Kaneda mossi dal vento, sono state inizialmente create delle reference di movimento con i wiggle bones. Poi con queste posizioni sono stati generati quattro frame, ai quali applicando il modificatore cycle, si ripetevano per tutta la timeline.
@@ -525,19 +623,55 @@ export default function Production() {
                 </em></p>
               </blockquote>
               <p>
-                Il movimento della giaccae dei guanti di Kaneda si &egrave; ottenuto grazie all&apos;uso di un modificatore displacement dipendente da un oggetto empty. Quest&apos;ultimo, attraverso il constraint follow path, si muove con un moto ellittico attorno agli assi x e y della giacca, formando un loop. I guanti delle scene 6 e 12, invece, sono stati mossi attraverso la simulazione del cloth con pinpoint sulle dita e le parti della mano che dovevano rimanere fisse. Essi collidono con le braccia e sono animati grazie all&apos;aggiunta del vento.
+                Il movimento della giacca e dei guanti di Kaneda si &egrave; ottenuto grazie all&apos;uso di un modificatore displacement dipendente da un oggetto empty. Quest&apos;ultimo, attraverso il constraint follow path, si muove con un moto ellittico attorno agli assi x e y della giacca, formando un loop. I guanti delle scene 6 e 12, invece, sono stati mossi attraverso la simulazione del cloth con pinpoint sulle dita e le parti della mano che dovevano rimanere fisse. Essi collidono con le braccia e sono animati grazie all&apos;aggiunta del vento.
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=m61PlfM0hjE" target="blank">Satisfying wave displacement(tutorial) blender 2.92  </a>
                 </em></p>
               </blockquote>
+
+
+              <Slideshow img={cloth} />
+
+              <div class="caption">
+                <p>
+                  Parametri per la simulazione del cloth.
+                </p>
+              </div>
               <p>
                 Le scene 9 e 10 presentavano una soggettiva prima dal punto di vista di Joker e poi dal punto di vista di Kaneda. In esse, si potevano vedere le moto dell&apos;avversario che in lontananza si avvicinavano sempre di pi&ugrave;. La luce del fanale delle moto, per&ograve;, non si &egrave; ottenuta dalla moto stessa, ma &egrave; stato necessario aggiungere una luce spotlight di supporto che si proiettava sulla strada. In seguito, &egrave; stato animato il movimento di questa luce e, attraverso il constraint <span class="italics">child of</span>, la moto &egrave; stata collegata al movimento della spotlight. Inoltre, per mantenere la coerenza delle posizioni del video originale, la strada &egrave; stata leggermente inclinata e applicato il constraint floor alla moto in movimento.
               </p>
               <p>
                 Per la scena 14, dato il movimento complesso della caduta, si &egrave; prima realizzato il blocking della moto. Successivamente, si &egrave; affinato il movimento ruotando i singoli bone del rig della moto quando necessario. Attraverso il constraint <span class="italics">child of</span>, il corpo di Joker &egrave; stato collegato al movimento della moto, permettendo di regolarne l&apos;influenza per gestire lo stacco dalla moto. Successivamente, si &egrave; proceduto con il blocking di Joker e il successivo raffinamento dei movimenti. Per ottenere un risultato ottimale, sono stati creati molti keyframe, i quali sono stati poi puliti rimuovendo quelli non necessari e modificando l&apos;interpolazione (<span class="italics">quadratic easing</span>) di quelli rimasti.
               </p>
+            </div>
+
+          </div><div class="row">
+            <div class="column column-25"></div>
+            <div class="column caption column-offset-10">
+              <ReactPlayer
+                url={caduta}
+                playing={true}
+                controls={false}
+                muted={true}
+                playsinline={true}
+                onReady={onLoadedData}
+                loop={true}
+              />
+              <p>
+                Alcune fasi di realizzazione della caduta di Joker.
+              </p>
+              <div class="row images">
+                <Zoom>
+                  <img src={timeline} alt="timeline scena 14"></img>
+                </Zoom>
+              </div>
+              <div class="caption">
+                <p>
+                  Timeline scena 14.
+                </p>
+              </div>
             </div>
           </div>
         </Collapse>
