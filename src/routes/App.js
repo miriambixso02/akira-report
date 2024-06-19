@@ -20,7 +20,7 @@ export default function App() {
           <div class="column " id="akira-title">
 
             <ReactPlayer
-              url={akira3d}
+              url={"https://www.youtube.com/watch?v=YcK93qNTGB8"}
               playing={true}
               controls={true}
               muted={false}
