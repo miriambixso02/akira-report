@@ -15,6 +15,8 @@ import Postproduction from './routes/Postproduction'
 import Footer from './components/footer';
 import Header from './components/header';
 
+import './i18n';
+
 const homePath = process.env.NODE_ENV === 'production'
   ? '/'
   : '/home'

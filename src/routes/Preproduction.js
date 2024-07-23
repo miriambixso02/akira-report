@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
+import { useTranslation, Trans } from 'react-i18next';
 
 import Collapse from "../components/collapse"
 import Slideshow from "../components/slideshow"
@@ -13,6 +14,8 @@ import original from "../assets/video/original_video_ref.mp4"
 const ref = [refCharacters, refRender]
 
 export default function Preproduction() {
+
+  const { t, i18n } = useTranslation();
 
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const onLoadedData = () => {
@@ -32,20 +35,30 @@ export default function Preproduction() {
             <div class="column column-25"> </div>
             <div class="column column-offset-10">
               <p>
-                La preproduzione &egrave; il momento precedente alla produzione dei materiali utili per l&apos;animazione di un film. In questa fase si &egrave; scelto l&apos;argomento del corto a partire da un prodotto multimediale già esistente, definito il soggetto delle vicende inscenate, ricercato le reference stilistiche da seguire e prodotto uno storyboard che rappresentasse le varie inquadrature.
+                <Trans i18nKey="description.preprod">
+                </Trans>
               </p>
             </div>
           </div>
 
           <Collapse
-            name={"Macro argomento"}
+            name={<Trans i18nKey="description.macroArgTitle">
+            </Trans>}
           >
             <div class="row section capsule">
               <div class="column column-25"></div>
 
               <div class="column column-offset-10">
                 <p>
-                  La prima fase del progetto rappresentava la scelta del macro-argomento: nel caso del nostro gruppo si &egrave; optato per la scena iconica di un film. La scelta in questione &egrave; stata una scena tratta dal film di animazione giapponese Akira (1988), tipicamente chiamata “Akira slide”, soprattutto per <span class="italics"><a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank">l&apos;impatto culturale</a></span> che consegu&igrave; e che divenne ben presto un fenomeno diffuso in tutto il mondo. Inoltre, essa presenta molte caratteristiche tecniche che ci interessavano, quali modellazione delle moto, effetti particellari variegati (liquidi, solidi e gas) e VFX (elettricit&agrave;).
+                  <Trans
+                    i18nKey="description.macroArg"
+                    components={{
+                      italics: <span className="italics" />,
+                      link: <a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank" />
+                      // TODO: LINK DOESN'T WORK
+                    }}
+                  />
+                  {/* La prima fase del progetto rappresentava la scelta del macro-argomento: nel caso del nostro gruppo si &egrave; optato per la scena iconica di un film. La scelta in questione &egrave; stata una scena tratta dal film di animazione giapponese Akira (1988), tipicamente chiamata “Akira slide”, soprattutto per <span class="italics"><a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank">l&apos;impatto culturale</a></span> che consegu&igrave; e che divenne ben presto un fenomeno diffuso in tutto il mondo. Inoltre, essa presenta molte caratteristiche tecniche che ci interessavano, quali modellazione delle moto, effetti particellari variegati (liquidi, solidi e gas) e VFX (elettricit&agrave;). */}
                 </p>
               </div>
             </div>
@@ -62,7 +75,8 @@ export default function Preproduction() {
                   onReady={onLoadedData}
                 />
                 <p>
-                  Estratto originale dal film Akira (1988).
+                  <Trans i18nKey="description.preDid1">
+                  </Trans>
                 </p>
               </div>
             </div>
@@ -70,13 +84,15 @@ export default function Preproduction() {
 
 
           <Collapse
-            name={"Soggetto"}
+            name={<Trans i18nKey="description.subjTitle">
+            </Trans>}
           >
             <div class="row section capsule">
               <div class="column column-25"> </div>
               <div class="column column-offset-10">
                 <p>
-                  In una citt&agrave; notturna, su un lungo rettilineo, sfrecciano ad una forte velocit&agrave; due motociclisti: il primo, Kaneda, &egrave; un ragazzo con un cappotto rosso, l&apos;altro, Joker, &egrave; un grosso uomo con degli strani tatuaggi. I due si sfidano, iniziando a sfrecciare uno verso l&apos;altro, quasi collidendo tra di loro. Dopo essersi superati a vicenda, l&apos;uomo perde il controllo della moto, cadendo rovinosamente; Kaneda invece, con una grande derapata, riesce a frenare.
+                  <Trans i18nKey="description.subject">
+                  </Trans>
                 </p>
               </div>
             </div>
@@ -84,19 +100,21 @@ export default function Preproduction() {
 
 
           <Collapse
-            name={"Reference stilistiche"}
+            name={<Trans i18nKey="description.referenceTitle">
+            </Trans>}
           >
             <div class="row section capsule">
               <div class="column column-25"> </div>
               <div class="column column-offset-10">
                 <p>
-                  Per la rappresentazione 3d della scena si voleva mantenere uno stile grafico molto simile all&apos;animazione 2d del film. Per ottenere ci&ograve;, &egrave; stato previsto di utilizzare le forme e proporzioni anime dei personaggi (1 a 6 testa-corpo ratio). Nel caso delle texture e dei rendering si &egrave; quindi preferito seguire la direzione stilistica sempre anime con ombre dure e nette, caratterizzate da un forte contrasto.
+                  <Trans i18nKey="description.reference1">
+                  </Trans>
                 </p>
-                <p>Prima di iniziare la modellazione &egrave; stata eseguita una ricerca preliminare di reference:
-                  <ul>
-                    <li>Per i personaggi e le motociclette che sono state modellate;</li>
-                    <li>Per lo stile di rendering.</li>
-                  </ul>
+                <p>
+                  <Trans
+                    i18nKey="description.reference2"
+                    components={{ list: <ul></ul>, elementList: <li></li> }}
+                  />
                 </p>
               </div>
             </div>
@@ -106,7 +124,8 @@ export default function Preproduction() {
               <div class="column caption column-offset-10">
                 <Slideshow img={ref} />
                 <p>
-                  Moodboard composte di reference.
+                  <Trans i18nKey="description.preDid2">
+                  </Trans>
                 </p>
               </div>
             </div>

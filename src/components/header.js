@@ -1,4 +1,10 @@
 import { SERVER_ADDRESS } from "../env"
+import i18n from "../i18n";
+
+const lngs = {
+  en: { nativeName: 'English' },
+  it: { nativeName: 'Italiano' }
+};
 
 const homePath = process.env.NODE_ENV === 'production'
   ? ''
@@ -13,6 +19,15 @@ export default function Header() {
         <a href={`${SERVER_ADDRESS}production`} class="underline"><button>Production</button></a>
         <a href={`${SERVER_ADDRESS}postproduction`} class="underline"><button>Postproduction</button></a>
       </div>
+
+      <div>
+        {Object.keys(lngs).map((lng) => (
+          <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+            {lngs[lng].nativeName}
+          </button>
+        ))}
+      </div>
+
     </header>
   )
 }

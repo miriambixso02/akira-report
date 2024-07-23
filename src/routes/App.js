@@ -1,10 +1,17 @@
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
+import { useTranslation, Trans } from 'react-i18next';
 
 import thumbnail from "../assets/img/postprod/thumbnail/Akira_3D_Thumbnail.png"
-import akira3d from "../assets/video/AKIRA3D.mp4"
+
+/* const lngs = {
+  en: { nativeName: 'English' },
+  it: { nativeName: 'Italiano' }
+}; */
 
 export default function App() {
+
+  const { t, i18n } = useTranslation();
 
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const onLoadedData = () => {
@@ -33,7 +40,18 @@ export default function App() {
             />
 
             <div class="section">
-              <p>AKIRA 3D &egrave; una rielaborazione dell&apos;omonimo anime per il corso di Computer Animation del Politecnico di Milano, ispirato dalla nostra passione per il celebre film. Il sito documenta l&apos;intero processo, dalla concezione iniziale al rendering finale. La progettazione ha incluso la raccolta di reference, sceneggiatura, storyboard, modellazione, animazione e post-produzione.
+
+              {/* <div>
+                {Object.keys(lngs).map((lng) => (
+                  <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+                    {lngs[lng].nativeName}
+                  </button>
+                ))}
+              </div> */}
+
+              <p>
+                <Trans i18nKey="description.intro">
+                </Trans>
               </p>
 
               <ul>

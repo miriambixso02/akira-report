@@ -4,6 +4,7 @@ import { Loader, OrbitControls } from "@react-three/drei"
 import React, { useState } from "react"
 import ReactPlayer from 'react-player'
 import Zoom from 'react-medium-image-zoom'
+import { useTranslation, Trans } from 'react-i18next';
 
 import "react-medium-image-zoom/dist/styles.css";
 
@@ -73,6 +74,8 @@ const cloth = [cloth01, cloth02]
 
 export default function Production() {
 
+  const { t, i18n } = useTranslation();
+
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [motoShown, setMotoShown] = useState(0);
   const onLoadedData = () => {
@@ -98,14 +101,18 @@ export default function Production() {
           <div class="column column-25"> </div>
           <div class="column column-offset-10">
             <p>
-              La production &egrave; quel momento in cui, a partire dai presupposti formali e stilistici stabiliti durante la preproduzione, si generano tutti i materiali necessari per la produzione del video stesso. Per il progetto, questa fase ha compreso: modellazione degli asset e dei personaggi del corto; produzione dei materiali e delle texture da attribuire ai modelli; composizione delle scene inserendo i vari elementi nel campo della camera; preparazione degli effetti visivi (VFX); rigging dei personaggi; animazione vera e propria delle componenti in gioco.
+              <Trans i18nKey="description.prod1">
+              </Trans>
             </p>
-            <h3>Note Tecniche</h3>
+            <h3>   <Trans i18nKey="description.prodTitle">
+            </Trans></h3>
             <p>
-              I modelli necessari per riprodurre il video sono stati modellati a partire da zero, in quanto non &egrave; stato possibile trovare i diversi asset online.
+              <Trans i18nKey="description.prod2">
+              </Trans>
             </p>
             <p>
-              Fin da subito, si &egrave; capito che l&apos;engine di rendering nativo di Blender (evitando di scaricare altri eventuali motori di rendering) pi&ugrave; adatto per restituire uno stile anime 2d &egrave; Eevee. Per&ograve;, in alcune prove iniziali, &egrave; stato riscontrato un problema causato dalle ombre proiettate: esse risultavano seghettate, nonostante le superfici potessero essere completamente piatte. Per ridurre questo effetto sono stati alterati i parametri qualitativi delle ombre, modificando nelle shadows il cube size e il cascade size.
+              <Trans i18nKey="description.prod3">
+              </Trans>
             </p>
             <blockquote>
               <p><em><span class="bold">Sources:</span>
@@ -118,13 +125,15 @@ export default function Production() {
 
 
         <Collapse
-          name={"Modellazione"}
+          name={<Trans i18nKey="description.modellingTitle">
+          </Trans>}
         >
           <div class="row section capsule">
             <div class="column column-25"></div>
             <div class="column column-offset-10">
               <p>
-                &Egrave; stata privilegiata la modellazione a poligoni rispetto allo sculpting, sia per le moto che per i personaggi, per mantenere un look stilizzato tipico dell&apos;animazione a celle.
+                <Trans i18nKey="description.modelling1">
+                </Trans>
               </p>
             </div>
           </div>
@@ -134,9 +143,12 @@ export default function Production() {
             </div>
 
             <div class="column column-offset-10">
-              <h3>Modellazione moto</h3>
+              <h3><Trans i18nKey="description.modellingMoto" /></h3>
               <p>
-                Seguendo l&apos;outline delle reference raccolte, sono state estruse le forme geometriche di base che compongono le moto. Per&ograve;, &egrave; stato necessario ridisegnare le reference per il fronte e il retro della moto di Joker perch&eacute; le immagini online non erano abbastanza fedeli all&apos;effettiva moto presente nel video originale. Successivamente, si &egrave; passati alla modellazione dei singoli componenti attraverso anche l&apos;uso di diversi modifiers e il lavoro &egrave; stato dimezzato usando il modificatore <span class="italics">mirror</span>. Per stondare gli spigoli duri della mesh, sono stati eseguiti dei bevel. Inoltre, sono state aggiustate le dimensioni della scocca di metallo collegata al parabrezza della moto di Kaneda con un modificatore lattice. Per la moto di Joker, i tubi di scappamento sono stati realizzati attraverso le curve di B&eacute;ziers, il cui spessore &egrave; stato gestito modificando il bevel della curva.
+                <Trans
+                  i18nKey="description.modelling2"
+                  components={{ italics: <span className="italics" /> }}
+                />
               </p>
             </div>
           </div>
@@ -175,13 +187,22 @@ export default function Production() {
             </div>
 
             <div class="column column-offset-10">
-              <h3>Modellazione personaggi</h3>
+              <h3><Trans i18nKey="description.modellingCharacters" /></h3>
               <p>
-                <span class="bold">Corpi dei personaggi:</span> &egrave; stato creato un manichino di partenza in t-pose seguendo il metodo proposto in classe, in cui, usando delle reference per la visione dall&apos;alto, di fronte e laterale, si andava a modificare un cubo suddiviso in tante facce per ricostruire la forma seguendo il perimetro della figura. Le mani e i piedi sono stati realizzati in un file separato, mantenendo, per&ograve;, lo stesso numero di edges per collegarli al corpo principale e unirli con join (CTRL+J). A partire dal manichino standard sono state modificate le proporzioni per ottenere le dimensioni corrette dei personaggi.
+                <Trans
+                  i18nKey="description.modelling3"
+                  components={{ bold: <span className="bold" /> }}
+                />
               </p>
 
               <p>
-                <span class="bold">Testa:</span> si &egrave; ottenuta estruendo i punti a partire da una reference della testa del personaggio. In seguito, sono stati applicati i modificatori <span class="italics">mirror</span> e <span class="italics">subdivision surface</span>. Una particolarit&agrave; della faccia &egrave; il fatto che la mesh attorno alla bocca &egrave; composta principalmente da triangoli, in maniera tale che in fase di inserimento dei materiali e delle luci, non si venissero a formare delle ombre non volute.
+                <Trans
+                  i18nKey="description.modelling4"
+                  components={{
+                    bold: <span className="bold" />,
+                    italics: <span className="italics" />
+                  }}
+                />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -191,11 +212,14 @@ export default function Production() {
               <Slideshow img={head} />
               <div class="caption">
                 <p>
-                  Fasi di lavorazione della faccia di Kaneda.
+                  <Trans i18nKey="description.did1" />
                 </p>
               </div>
               <p>
-                <span class="bold">Capelli:</span> utilizzando le curve, si &egrave; andato a creare delle ciocche di capelli stilizzati, ricavate a partire dal cerchio, la cui forma e spessore erano dettate da una curva chiusa.
+                <Trans
+                  i18nKey="description.modelling5"
+                  components={{ bold: <span className="bold" /> }}
+                />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -204,7 +228,7 @@ export default function Production() {
               </blockquote>
               <div class="row images">
                 <Zoom>
-                  <img src={refCapelli} alt="reference capelli"></img>
+                  <img src={refCapelli} alt="hair reference"></img>
                 </Zoom>
                 <Zoom>
                   <img src={curvePanelCapelli} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
@@ -212,12 +236,17 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Ciocche iniziali di partenza per i capelli.
+                  <Trans i18nKey="description.did2" />
                 </p>
               </div>
 
               <p>
-                <span class="bold">Vestiti:</span> a partire da alcuni cubi disposti secondo le reference delle immagini del film, si &egrave; applicato un <span class="italics">subdivision surface</span> e si &egrave; andato a scolpire i tessuti, nella sculpt mode, usando una serie di inflate e deform. Per i dettagli minori sono stati usati pennelli di incisione pi&ugrave; piccoli. Il tutto &egrave; stato fatto utilizzando il <span class="italics">dynamic topology</span>.
+                <Trans
+                  i18nKey="description.modelling6"
+                  components={{
+                    bold: <span className="bold" />,
+                    italics: <span className="italics" />
+                  }} />
               </p>
               <div class="row images">
                 <Zoom>
@@ -226,12 +255,15 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Giacca di Kaneda.
+                  <Trans i18nKey="description.did3" />
                 </p>
               </div>
 
 
-              <span class="bold">Regolazione delle normali:</span> usando l&apos;add-on Abnormal (versione 1.1.2) si “sferizzano” le normali per ottenere uno shading pi&ugrave; soft.
+              <Trans
+                i18nKey="description.modelling7"
+                components={{ bold: <span className="bold" /> }}
+              />
               <blockquote>
                 <p><em><span class="bold">Source:</span>
                   <br /><a href="https://github.com/bnpr/Abnormal" target="blank">Abnormal add-on</a>
@@ -244,7 +276,7 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Viewport con normali e Abnormal add-on attivi.
+                  <Trans i18nKey="description.did4" />
                 </p>
               </div>
             </div>
@@ -254,13 +286,16 @@ export default function Production() {
             <div class="column column-25"> </div>
 
             <div class="column column-offset-10">
-              <h3>Modellazione ambiente</h3>
+              <h3> <Trans i18nKey="description.modellingEnvironment" /></h3>
               <p>
-                Nella clip selezionata, solo alcuni frame presentano degli sfondi, mentre nel resto del video il background &egrave; nero. Per il fondale nella prima e ultima inquadratura &egrave; stata utilizzata l&apos;immagine originale dello sfondo del video e, per ottenere un effetto di parallasse simile a quello originale, essa &egrave; stata divisa su due piani. Questa scelta ha permesso di mantenere una maggiore fedelt&agrave; con la reference e ridurre il peso di calcolo per il rendering.
-                <br />
-                <br />
-                Per ottenere una fila di lampioni, i cespugli e il guardrail si &egrave; utilizzato il modificatore <span class="italics">array</span>
-                (<span class="italics">Fit type: fixed count; Factor X: 1.0</span>). Per non appesantire la scena nella viewport sono state create delle <span class="italics">proxies</span> attraverso i geometry nodes. Infine, per quanto riguarda i cespugli, essi sono stati realizzati a partire da un parallelepipedo a cui &egrave; stato applicato un <span class="italics">subdivide</span> ed &egrave; stato scolpito con inflate e tagliato alle estremit&agrave;, al fine di ottenere dei cespugli seamless nel momento in cui venivano ripetuti per mezzo del modificatore array.
+                <Trans i18nKey="description.modelling8" />
+              </p>
+              <p>
+                <Trans
+                  i18nKey="description.modelling9"
+                  components={{
+                    italics: <span className="italics" />
+                  }} />
               </p>
 
               <div class="row images">
@@ -273,7 +308,9 @@ export default function Production() {
 
               <div class="caption">
                 <p>
-                  Scena con gli elementi influenzati dal modificatore <span class="italics">array</span> e le <span class="italics">proxies</span>.
+                  <Trans
+                    i18nKey="description.did5"
+                    components={{ italics: <span className="italics" /> }} />
                 </p>
               </div>
             </div>
@@ -284,7 +321,11 @@ export default function Production() {
             <div class="column column-offset-10">
               <h3>Grease pencil</h3>
               <p>
-                Nella fase di modellazione attraverso “mark freestyle edge” sono stati segnati quali spigoli avrebbero interagito con la grease pencil. Per andare a rifinire i dettagli che non erano realizzabili attraverso gli edges gi&agrave; esistenti, sono stati disegnati i tratti e interpolati per seguire i movimenti dei modelli.
+                <Trans
+                  i18nKey="description.modelling10"
+                  components={{
+                    italics: <span className="italics" />
+                  }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Sources:</span>
@@ -304,14 +345,14 @@ export default function Production() {
 
 
         <Collapse
-          name={"Materiali"}
+          name={<Trans i18nKey="description.materialTitle" />}
         >
           <div class="row section capsule">
             <div class="column column-25">  </div>
 
             <div class="column column-offset-10">
               <p>
-                Al fine di mantenere uno stile anime con campiture piatte, sono state usate, in generale, nello shader editor delle color ramp con impostazione constant che gestivano i colori e le ombre. Per aggiungervi delle texture o caratteristiche particolari (es. pattern procedurali) &egrave; stato usato il mix shader.
+                <Trans i18nKey="description.material1" />
               </p>
               <div class="row images">
                 <Zoom>
@@ -320,12 +361,19 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Materiale della moto di Kaneda.
+                  <Trans i18nKey="description.did7" />
                 </p>
               </div>
 
               <p>
-                <span class="bold"> Vetro:</span> parabrezza e occhiali da motocicletta sono stati realizzati ponendo il blend mode del materiale come Alpha Blend e modificando i parametri del BSDF (<span class="italics">Subsurface IOR: 1.4; Specular: 0.5; Roughness: 0.31; Transmission: 1.00; Alpha: 0,484</span>).
+                <Trans
+                  i18nKey="description.material2"
+                  components={{
+                    italics: <span className="italics" />,
+                    bold: <span className="bold" />,
+                    list: <ul></ul>,
+                    elementList: <li></li>
+                  }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -340,11 +388,13 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Materiale del vetro della moto di Kaneda.
+                  <Trans i18nKey="description.did8" />
                 </p>
               </div>
               <p>
-                <span class="bold">Schermi:</span> i materiali dei contachilometri sono stati ottenuti andando ad applicarvi un video texture, precedentemente animato in After Effects. Inoltre, &egrave; stato aggiunto un emission per creare l&apos;effetto di illuminazione dato dai led delle scritte. Questo metodo, oltre ad essere stato utilizzato per il display delle moto, &egrave; stato usato anche per il cerchione anteriore della moto di Kaneda, che in una scena si illuminava ruotando su s&eacute; stesso.
+                <Trans
+                  i18nKey="description.material3"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <ReactPlayer
                 url={allDisplay}
@@ -357,12 +407,14 @@ export default function Production() {
               />
               <div class="caption">
                 <p>
-                  Texture animate dei display delle moto, con corrispettive mappe emission.
+                  <Trans i18nKey="description.did9" />
                 </p>
               </div>
 
               <p>
-                <span class="bold">Ruota:</span> utilizzando la brick texture come bump e modificandone i parametri si &egrave; ottenuto un materiale che presentava le linee verticali delle scanalature della ruota.
+                <Trans
+                  i18nKey="description.material4"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <div class="row images">
                 <Zoom>
@@ -371,12 +423,14 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Materiale della ruota.
+                  <Trans i18nKey="description.did10" />
                 </p>
               </div>
 
               <p>
-                <span class="bold">Fanali:</span> per entrambe le moto si &egrave; creato un materiale con emission per  i fari anteriori e posteriori.
+                <Trans
+                  i18nKey="description.material5"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <div class="row images">
                 <Zoom>
@@ -389,7 +443,9 @@ export default function Production() {
                 </p>
               </div>
               <p>
-                <span class="bold">Strada:</span> il materiale utilizzato &egrave; stato ottenuto attraverso il mix shader di un video texture realizzato su After Effects e di linee di azione che si generano in base alle sorgenti di luce.
+                <Trans
+                  i18nKey="description.material6"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
 
               <div class="row images">
