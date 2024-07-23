@@ -439,7 +439,7 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Moto di Joker con i materiali corretti.
+                  <Trans i18nKey="description.did11" />
                 </p>
               </div>
               <p>
@@ -455,7 +455,7 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Materiale della strada.
+                  <Trans i18nKey="description.did12" />
                 </p>
               </div>
 
@@ -468,7 +468,7 @@ export default function Production() {
             <div class="column caption column-offset-10">
               <Slideshow img={kanedaPose} />
               <p>
-                Kaneda in T-pose.
+                <Trans i18nKey="description.did13" />
               </p>
             </div>
           </div>
@@ -477,7 +477,7 @@ export default function Production() {
             <div class="column caption column-offset-10">
               <Slideshow img={jokerPose} />
               <p>
-                Joker in T-pose.
+                <Trans i18nKey="description.did14" />
               </p>
             </div>
           </div>
@@ -493,18 +493,18 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                Le scene sono state composte posizionando i personaggi nell&apos;ambiente creato e impostando tutte le luci necessarie ad illuminare le scene in maniera pi&ugrave; simile possibile al video originale. In alcuni shot del video originale sono presenti delle incoerenze a livello di posizionamento delle luci. Per rimanere fedeli alla reference, si &egrave; optato di modificare di scena in scena le luci che la illuminavano e in alcuni casi di adattare i materiali degli oggetti.
+                <Trans i18nKey="description.miseEnScene1" />
               </p>
               <div class="row images">
                 <img src={jokerLight} alt="jokerLight"></img>
               </div>
               <div class="caption">
                 <p>
-                  Esempio di errori tecnici presenti negli shot originali
+                  <Trans i18nKey="description.did15" />
                 </p>
               </div>
               <p>
-                Inoltre, durante la composizione delle scene, si &egrave; notato che mantenendo disattivata la spunta delle soft shadow si veniva a creare un errore con le luci messe in scena. Per ovviare a ci&ograve;, si &egrave; previsto di renderizzare con le soft shadow attive le inquadrature a campo largo e con le hard shadow le inquadrature ravvicinate, ottenendo quindi contorni con ombre nette.
+                <Trans i18nKey="description.miseEnScene2" />
               </p>
             </div>
           </div>
@@ -520,7 +520,9 @@ export default function Production() {
 
             <div class="column column-offset-10">
               <p>
-                <span class="bold">Scintille ruote:</span> l&apos;elettricit&agrave; generata dalle ruote della moto di Kaneda &egrave; stata creata a partire da un segmento di curva suddiviso, a cui &egrave; stato applicato un displacement per ogni direzione e uno skin modifier per lo spessore. Attribuendo ai vertici estremi la dipendenza da un oggetto empty, &egrave; stato possibile simulare un movimento casuale della scintilla grazie all&apos;applicazione di un noise al movimento dell&apos;empty stesso. Inoltre, si &egrave; andato a modificare la posizione del materiale nel tempo per poter utilizzare le stesse mesh per scintille che compaiono in momenti diversi.
+                <Trans
+                  i18nKey="description.vfx1"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -530,22 +532,24 @@ export default function Production() {
               <Slideshow img={scintilla} />
               <div class="caption">
                 <p>
-                  Scintille scena 7.
+                  <Trans i18nKey="description.did16" />
                 </p>
               </div>
               <p>
-                Infine, per aggiungere le scintille pi&ugrave; piccole, sono state usate delle particelle il cui emitter era dato dagli oggetti scintilla precedentemente creati. A seconda dell&apos;effetto che si voleva ottenere, ad esse &egrave; stata assegnata una velocit&agrave; iniziale nella direzione del movimento della scintilla.
+                <Trans
+                  i18nKey="description.vfx2"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <Slideshow img={particelle} />
               <div class="caption">
                 <p>
-                  Effetto partiicellare scena 15.
+                  <Trans i18nKey="description.did17" />
                 </p>
               </div>
               <p>
-                <span class="bold">Polvere:</span> per la scena scena 15 &egrave; stata creata una simulazione di fluidi gassosi a cui &egrave; poi stata attribuita una mesh. Questo &egrave; stato fatto per poter avere sia la casualit&agrave; di un fluido, che si pu&ograve; ottenere attraverso una simulazione, che l&apos;aspetto 2d, ottenuto assegnandogli un materiale apposito. Tuttavia, per avere un maggiore controllo sull&apos;output finale, si &egrave; applicato al fumo in sequenza prima un lattice, poi displacement con custom texture e infine un displacement della texture con noise. Gli emitter del fumo sono stati imparentati alle ruote e al piede di Kaneda.
-                <br />
-                Nello shot 13 e 14, per&ograve;, si &egrave; creato il fumo tramite sculpt mode, per ridurre il calcolo dato dalla simulazione del gas e per avere un risultato più dettagliato e fedele alla reference.
+                <Trans
+                  i18nKey="description.vfx3"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -561,15 +565,17 @@ export default function Production() {
                 </div>
                 <div class="caption">
                   <p>
-                    Prima simulazione di gas per la polvere.
+                    <Trans i18nKey="description.did18" />
                   </p>
                 </div>
-                <span class="bold">Sassolini:</span> in alcuni shot delle moto, ci sono dei sassolini che vengono sbalzati via dal passaggio dei veicoli. Questi sono stati realizzati attraverso degli effetti particellari a partire da una collection di sassolini. I sassi pi&ugrave; grossi sono, invece, delle mesh modellate di diversa forma.
+                <Trans
+                  i18nKey="description.vfx4"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <Slideshow img={sassolini} />
               <div class="caption">
                 <p>
-                  Sassolini ottenuti con effetto particellare.
+                  <Trans i18nKey="description.did19" />
                 </p>
               </div>
             </div>
@@ -583,16 +589,22 @@ export default function Production() {
           <div class="row section capsule">
             <div class="column column-25"> </div>
             <div class="column column-offset-10">
+              <h3> <Trans i18nKey="description.riggingMoto" /></h3>
               <p>
-                Per le moto si &egrave; seguito il seguente tutorial e l&apos;obiettivo del rig era quello di poter sterzare il manubrio per la scena di caduta di Joker e lo slittamento di Kaneda.</p>
+                <Trans i18nKey="description.rigging1" />
+              </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=t9lcvW_yZYQ" target="blank">How To Rig Motorcycle in Blender 2.9 - Blender 3D</a>
                 </em></p>
               </blockquote>
 
+              <h3><Trans i18nKey="description.riggingCharacter" /></h3>
               <p>
-                Il rig dei personaggi &egrave; stato ottenuto grazie all&apos;add-on di Blender Rigify. Attraverso il <span class="italic">metarig</span> e il weight paint, i bones sono stati imparentati al corpo dei personaggi. Inoltre, &egrave; stato modificato il peso del weight paint del <span class="italic">metarig</span> perch&eacute;, avendo una mesh molto complessa, l&apos;auto weight non era in grado di garantire il corretto movimento delle parti.</p>
+                <Trans
+                  i18nKey="description.rigging2"
+                  components={{ italics: <span className="italics" />, }} />
+              </p>
 
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -608,11 +620,13 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Joker e moto con il corrispettivo rig.
+                  <Trans i18nKey="description.did20" />
                 </p>
               </div>
               <p>
-                Per le braccia e le gambe dei personaggi, sono stati creati bones aggiuntivi per poter animare gli arti con la cinematica inversa. Un esempio importante &egrave; rappresentato dalle mani dei personaggi, le quali sono posizionate sul manubrio delle loro moto. Inoltre, per mantenerle ancorate ad esso, &egrave; stato aggiunto un constraint <span class="italics">child of</span> relativo al manubrio.
+                <Trans
+                  i18nKey="description.rigging3"
+                  components={{ italics: <span className="italics" />, }} />
               </p>
 
               <blockquote>
@@ -629,12 +643,15 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Constraint applicato per mantenere la posizione delle mani sul manubrio.
+                  <Trans i18nKey="description.did21" />
                 </p>
               </div>
 
+              <h3><Trans i18nKey="description.riggingFace" /></h3>
               <p>
-                Per l&apos;animazione della faccia, invece di applicare il rig, si &egrave; deciso di optare per l&apos;uso di <span class="italics">shape keys</span>, poich&eacute; le espressioni facciali dei personaggi sono poche e spesso statiche.
+                <Trans
+                  i18nKey="description.rigging4"
+                  components={{ italics: <span className="italics" />, }} />
               </p>
               <div class="row images">
                 <Zoom>
@@ -646,7 +663,9 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Schema di posizionamento delle <span class="italics">shape key</span> dei lacci.
+                  <Trans
+                    i18nKey="description.did22"
+                    components={{ italics: <span className="italics" />, }} />
                 </p>
               </div>
             </div>
@@ -655,31 +674,77 @@ export default function Production() {
 
 
         <Collapse
-          name={"Animazione"}
+          name={<Trans i18nKey="description.animationTitle" />}
         >
           <div class="row section capsule">
             <div class="column column-25"></div>
 
             <div class="column column-offset-10">
+              <p><Trans i18nKey="description.animation1" /></p>
+              <h3><Trans i18nKey="description.animationCamera" /></h3>
               <p>
-                Per l&apos;animazione della scena si &egrave; deciso di far muovere il background piuttosto che i personaggi: nella prima inquadratura sono i lampioni e i cespugli a scorrere, invece della moto. Inoltre, il senso del movimento per tutte le scene &egrave; simulato attraverso l&apos;uso della texture della strada e delle linee di velocit&agrave;, stratagemma tipicamente presente nei prodotti anime.
+                <Trans
+                  i18nKey="description.animation3"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation4"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation5"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation6"
+                  components={{ italics: <span className="italics" />, bold: <span className="bold" /> }} />
               </p>
+
+              <h3><Trans i18nKey="description.animationProcess" /></h3>
               <p>
-                In generale, prima sono state posizionate le camere per le diverse scene: tutte le inquadrature sono statiche, tranne la terza, che ha un tilt verso l&apos;alto, e la quattordicesima, in cui la camera segue il movimento della caduta di Joker. Nella dodicesima, invece, &egrave; presente uno zoom-in.
+                <Trans
+                  i18nKey="description.animation7"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation8"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation9"
+                  components={{ bold: <span className="bold" />, }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation10"
+                  components={{ italics: <span className="italics" />, bold: <span className="bold" /> }} />
               </p>
+
+              <h3><Trans i18nKey="description.animationHair" /></h3>
               <p>
-                Dopodich&eacute;, sono stati posizionati i personaggi nella posa corretta, sono state aggiunte le <span class="italics">shape key</span> delle facce e successivamente aggiunti gli effetti necessari per le singole scene. Il rig dei personaggi &egrave; stato imparentato al rig della moto corrispondente in maniera tale da seguirne il movimento ed essere influenzato dalla vibrazione del motore della moto. Per ottenere la vibrazione, si &egrave; applicato al rig della moto un modificatore noise sul movimento lungo l&apos;asse z.
-              </p>
-              <p>
-                Per l&apos;animazione dei capelli di Kaneda mossi dal vento, sono state inizialmente create delle reference di movimento con i wiggle bones. Poi con queste posizioni sono stati generati quattro frame, ai quali applicando il modificatore cycle, si ripetevano per tutta la timeline.
+                <Trans
+                  i18nKey="description.animation11"
+                  components={{ bold: <span className="bold" />, italics: <span className="italics" /> }} />
+                <br />
+                <Trans
+                  i18nKey="description.animation12"
+                  components={{ bold: <span className="bold" />, italics: <span className="italics" /> }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=gTdRGZA4TXA" target="blank">Blender 2.82 : Hair Rigging, Physics, & Animation</a>
                 </em></p>
               </blockquote>
+
+              <h3><Trans i18nKey="description.animationClothes" /></h3>
               <p>
-                Il movimento della giacca e dei guanti di Kaneda si &egrave; ottenuto grazie all&apos;uso di un modificatore displacement dipendente da un oggetto empty. Quest&apos;ultimo, attraverso il constraint follow path, si muove con un moto ellittico attorno agli assi x e y della giacca, formando un loop. I guanti delle scene 6 e 12, invece, sono stati mossi attraverso la simulazione del cloth con pinpoint sulle dita e le parti della mano che dovevano rimanere fisse. Essi collidono con le braccia e sono animati grazie all&apos;aggiunta del vento.
+                <Trans
+                  i18nKey="description.animation13"
+                  components={{ bold: <span className="bold" />, italics: <span className="italics" /> }} />
+              </p>
+              <p>
+                <Trans
+                  i18nKey="description.animation14"
+                  components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
                 <p><em><span class="bold">Tutorial:</span>
@@ -692,14 +757,19 @@ export default function Production() {
 
               <div class="caption">
                 <p>
-                  Parametri per la simulazione del cloth.
+                  <Trans i18nKey="description.did23" />
                 </p>
               </div>
+              <h3><Trans i18nKey="description.animationComplex" /></h3>
               <p>
-                Le scene 9 e 10 presentavano una soggettiva prima dal punto di vista di Joker e poi dal punto di vista di Kaneda. In esse, si potevano vedere le moto dell&apos;avversario che in lontananza si avvicinavano sempre di pi&ugrave;. La luce del fanale delle moto, per&ograve;, non si &egrave; ottenuta dalla moto stessa, ma &egrave; stato necessario aggiungere una luce spotlight di supporto che si proiettava sulla strada. In seguito, &egrave; stato animato il movimento di questa luce e, attraverso il constraint <span class="italics">child of</span>, la moto &egrave; stata collegata al movimento della spotlight. Inoltre, per mantenere la coerenza delle posizioni del video originale, la strada &egrave; stata leggermente inclinata e applicato il constraint floor alla moto in movimento.
+                <Trans
+                  i18nKey="description.animation15"
+                  components={{ italics: <span className="italics" />, }} />
               </p>
               <p>
-                Per la scena 14, dato il movimento complesso della caduta, si &egrave; prima realizzato il blocking della moto. Successivamente, si &egrave; affinato il movimento ruotando i singoli bone del rig della moto quando necessario. Attraverso il constraint <span class="italics">child of</span>, il corpo di Joker &egrave; stato collegato al movimento della moto, permettendo di regolarne l&apos;influenza per gestire lo stacco dalla moto. Successivamente, si &egrave; proceduto con il blocking di Joker e il successivo raffinamento dei movimenti. Per ottenere un risultato ottimale, sono stati creati molti keyframe, i quali sono stati poi puliti rimuovendo quelli non necessari e modificando l&apos;interpolazione (<span class="italics">quadratic easing</span>) di quelli rimasti.
+                <Trans
+                  i18nKey="description.animation16"
+                  components={{ italics: <span className="italics" />, }} />
               </p>
             </div>
 
@@ -716,7 +786,7 @@ export default function Production() {
                 loop={true}
               />
               <p>
-                Alcune fasi di realizzazione della caduta di Joker.
+                <Trans i18nKey="description.did24" />
               </p>
               <div class="row images">
                 <Zoom>
@@ -725,7 +795,7 @@ export default function Production() {
               </div>
               <div class="caption">
                 <p>
-                  Timeline scena 14.
+                  <Trans i18nKey="description.did25" />
                 </p>
               </div>
             </div>

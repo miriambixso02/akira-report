@@ -1,6 +1,11 @@
+import { useTranslation, Trans } from 'react-i18next';
+
 const ADDRESS = "http://miriambixso02.github.io/akira-report/"
 
 const Footer = (() => {
+
+  const { t, i18n } = useTranslation();
+
   return (
     <>
       <footer >
@@ -9,13 +14,13 @@ const Footer = (() => {
 
             <div class="row">
               <div class="column column-25">
-                Corso di Computer Animation
+                <Trans i18nKey="description.footer1" />
                 <br />
                 Prof. Edie Miglio e Giuseppe Aloe
                 <br />
-                Design della Comunicazione
+                <Trans i18nKey="description.footer2" />
                 <br />
-                Politecnico di Milano
+                <Trans i18nKey="description.footer3" />
                 <br />
                 A.A. 2023/2024
               </div>
