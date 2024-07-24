@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/akira-report/static/css/main.31c46641.css",
-    "main.js": "/akira-report/static/js/main.87f4498f.js",
+    "main.css": "/akira-report/static/css/main.11a1d69f.css",
+    "main.js": "/akira-report/static/js/main.4527c23f.js",
     "reactPlayerYouTube.js": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js",
     "reactPlayerSoundCloud.js": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js",
     "reactPlayerVimeo.js": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js",
@@ -16,7 +16,6 @@
     "reactPlayerKaltura.js": "/akira-report/static/js/reactPlayerKaltura.fdafc0dc.chunk.js",
     "reactPlayerFilePlayer.js": "/akira-report/static/js/reactPlayerFilePlayer.332bc8c8.chunk.js",
     "reactPlayerPreview.js": "/akira-report/static/js/reactPlayerPreview.b8a7b86b.chunk.js",
-    "static/media/AKIRA3D.mp4": "/akira-report/static/media/AKIRA3D.c9629d2a54788ad063f2.mp4",
     "static/media/jokermoto.png": "/akira-report/static/media/jokermoto.105aac6de3369c2e74b3.png",
     "static/media/joker_caduto.mp4": "/akira-report/static/media/joker_caduto.ed6aa9cc8974982aa048.mp4",
     "static/media/fumo01.png": "/akira-report/static/media/fumo01.9229db3b3683c66639f5.png",
@@ -74,10 +73,11 @@
     "static/media/gp2.png": "/akira-report/static/media/gp2.dce571d52e999d3a6cbb.png",
     "static/media/gp3.png": "/akira-report/static/media/gp3.d8dc1037c605d1086cf1.png",
     "static/media/gp1.png": "/akira-report/static/media/gp1.6baeab2ae0cdf97a74c3.png",
+    "static/media/globe.png": "/akira-report/static/media/globe.edf1d0fd9d4d65ff5ff6.png",
     "static/media/manubrio_ik.png": "/akira-report/static/media/manubrio_ik.aec55e93b9d6ffcc75ff.png",
     "index.html": "/akira-report/index.html",
-    "main.31c46641.css.map": "/akira-report/static/css/main.31c46641.css.map",
-    "main.87f4498f.js.map": "/akira-report/static/js/main.87f4498f.js.map",
+    "main.11a1d69f.css.map": "/akira-report/static/css/main.11a1d69f.css.map",
+    "main.4527c23f.js.map": "/akira-report/static/js/main.4527c23f.js.map",
     "reactPlayerYouTube.0f0a3f27.chunk.js.map": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js.map",
     "reactPlayerSoundCloud.d9244824.chunk.js.map": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js.map",
     "reactPlayerVimeo.29cd2ab1.chunk.js.map": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js.map",
@@ -94,7 +94,7 @@
     "reactPlayerPreview.b8a7b86b.chunk.js.map": "/akira-report/static/js/reactPlayerPreview.b8a7b86b.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.31c46641.css",
-    "static/js/main.87f4498f.js"
+    "static/css/main.11a1d69f.css",
+    "static/js/main.4527c23f.js"
   ]
 }
