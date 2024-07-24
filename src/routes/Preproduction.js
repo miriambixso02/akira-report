@@ -50,14 +50,13 @@ export default function Preproduction() {
 
               <div class="column column-offset-10">
                 <p>
-                  <Trans
-                    i18nKey="description.macroArg"
-                    components={{
-                      italics: <span className="italics" />,
-                      link: <a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank" />
-                      // TODO: LINK DOESN'T WORK
-                    }}
-                  />
+                  <Trans i18nKey="description.macroArg1" />
+                  <a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank" ><Trans i18nKey="description.macroArg2" components={{
+                    italics: <span className="italics" />,
+                  }} /></a>
+
+
+                  <Trans i18nKey="description.macroArg3" />
                   {/* La prima fase del progetto rappresentava la scelta del macro-argomento: nel caso del nostro gruppo si &egrave; optato per la scena iconica di un film. La scelta in questione &egrave; stata una scena tratta dal film di animazione giapponese Akira (1988), tipicamente chiamata “Akira slide”, soprattutto per <span class="italics"><a href="https://www.youtube.com/watch?v=A9hCzjBc7Q4" target="blank">l&apos;impatto culturale</a></span> che consegu&igrave; e che divenne ben presto un fenomeno diffuso in tutto il mondo. Inoltre, essa presenta molte caratteristiche tecniche che ci interessavano, quali modellazione delle moto, effetti particellari variegati (liquidi, solidi e gas) e VFX (elettricit&agrave;). */}
                 </p>
               </div>

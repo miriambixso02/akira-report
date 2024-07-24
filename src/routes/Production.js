@@ -85,9 +85,6 @@ export default function Production() {
     setMotoShown(motoShown === 0 ? 1 : 0)
   }
 
-  // TODO: add slideshow
-  // TODO: add scene lights
-
   return (
 
     <div class="row main-row">
@@ -152,8 +149,6 @@ export default function Production() {
               </p>
             </div>
           </div>
-
-          {/* TODO: add images to explain moto modelling */}
 
           <div class="row section">
             <div class="column column-25">
@@ -336,7 +331,7 @@ export default function Production() {
               <Slideshow img={grease} />
               <div class="caption">
                 <p>
-                  Parametri della grease pencil.
+                  <Trans i18nKey="description.did6" />
                 </p>
               </div>
             </div>

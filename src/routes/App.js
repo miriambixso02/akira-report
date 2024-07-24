@@ -4,11 +4,6 @@ import { useTranslation, Trans } from 'react-i18next';
 
 import thumbnail from "../assets/img/postprod/thumbnail/Akira_3D_Thumbnail.png"
 
-/* const lngs = {
-  en: { nativeName: 'English' },
-  it: { nativeName: 'Italiano' }
-}; */
-
 export default function App() {
 
   const { t, i18n } = useTranslation();
@@ -41,23 +36,15 @@ export default function App() {
 
             <div class="section">
 
-              {/* <div>
-                {Object.keys(lngs).map((lng) => (
-                  <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
-                    {lngs[lng].nativeName}
-                  </button>
-                ))}
-              </div> */}
-
               <p>
                 <Trans i18nKey="description.intro">
                 </Trans>
               </p>
 
               <ul>
-                <li>Bissoli Miriam,</li>
-                <li>Giordano Angelo,</li>
-                <li>Turini Davide</li>
+                <li><a href="https://www.instagram.com/miriambixso02/" target="blank">Bissoli Miriam</a>,</li>
+                <li><a href="https://www.instagram.com/acclo_andstuff/" target="blank">Giordano Angelo</a>,</li>
+                <li><a href="https://www.linktr.ee/turoxd" target="blank">Turini Davide</a>.</li>
               </ul>
             </div>
           </div>
