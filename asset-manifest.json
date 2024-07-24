@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/akira-report/static/css/main.11a1d69f.css",
-    "main.js": "/akira-report/static/js/main.4527c23f.js",
+    "main.js": "/akira-report/static/js/main.fb8ad8ff.js",
     "reactPlayerYouTube.js": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js",
     "reactPlayerSoundCloud.js": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js",
     "reactPlayerVimeo.js": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js",
@@ -67,9 +67,9 @@
     "static/media/Inter-Medium.woff2": "/akira-report/static/media/Inter-Medium.9c1163dc5cc2a1c9b55b.woff2",
     "static/media/Inter-ExtraLight.woff2": "/akira-report/static/media/Inter-ExtraLight.86ff768b6f42dcd980da.woff2",
     "static/media/capelli_curve_panel.png": "/akira-report/static/media/capelli_curve_panel.085ae1bb39a81b080a6c.png",
-    "static/media/proxies_nodes.png": "/akira-report/static/media/proxies_nodes.ade5afb0543fc16a40f4.png",
     "static/media/c2.png": "/akira-report/static/media/c2.ff62245f0bb77f009824.png",
     "static/media/c1.png": "/akira-report/static/media/c1.5eede48349a58738b3ce.png",
+    "static/media/proxies_nodes.png": "/akira-report/static/media/proxies_nodes.85a6ff9eebc5b6bc3b18.png",
     "static/media/gp2.png": "/akira-report/static/media/gp2.dce571d52e999d3a6cbb.png",
     "static/media/gp3.png": "/akira-report/static/media/gp3.d8dc1037c605d1086cf1.png",
     "static/media/gp1.png": "/akira-report/static/media/gp1.6baeab2ae0cdf97a74c3.png",
@@ -77,7 +77,7 @@
     "static/media/manubrio_ik.png": "/akira-report/static/media/manubrio_ik.aec55e93b9d6ffcc75ff.png",
     "index.html": "/akira-report/index.html",
     "main.11a1d69f.css.map": "/akira-report/static/css/main.11a1d69f.css.map",
-    "main.4527c23f.js.map": "/akira-report/static/js/main.4527c23f.js.map",
+    "main.fb8ad8ff.js.map": "/akira-report/static/js/main.fb8ad8ff.js.map",
     "reactPlayerYouTube.0f0a3f27.chunk.js.map": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js.map",
     "reactPlayerSoundCloud.d9244824.chunk.js.map": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js.map",
     "reactPlayerVimeo.29cd2ab1.chunk.js.map": "/akira-report/static/js/reactPlayerVimeo.29cd2ab1.chunk.js.map",
@@ -95,6 +95,6 @@
   },
   "entrypoints": [
     "static/css/main.11a1d69f.css",
-    "static/js/main.4527c23f.js"
+    "static/js/main.fb8ad8ff.js"
   ]
 }
