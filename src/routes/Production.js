@@ -87,16 +87,16 @@ export default function Production() {
 
   return (
 
-    <div class="row main-row">
-      <div class="column column-75 container column-offset-10">
-        <div class="row section">
-          <div class="column column-25">
-            <h1><span class="bold">PRODUCTION</span></h1>
+    <div className="row main-row">
+      <div className="column column-75 container column-offset-10">
+        <div className="row section">
+          <div className="column column-25">
+            <h1><span className="bold">PRODUCTION</span></h1>
           </div>
         </div>
-        <div class="row section capsule">
-          <div class="column column-25"> </div>
-          <div class="column column-offset-10">
+        <div className="row section capsule">
+          <div className="column column-25"> </div>
+          <div className="column column-offset-10">
             <p>
               <Trans i18nKey="description.prod1">
               </Trans>
@@ -112,7 +112,7 @@ export default function Production() {
               </Trans>
             </p>
             <blockquote>
-              <p><em><span class="bold">Sources:</span>
+              <p><em><span className="bold">Sources:</span>
                 <br /><a href="https://community.gamedev.tv/t/eevees-shadows/213112/4" target="blank">Eevee's shadows - community post</a>
                 <br /><a href="https://www.youtube.com/watch?v=K6Oom8gFch4" target="blank">Fix Eevee Shadow quality Blender - video</a>
               </em></p>
@@ -125,9 +125,9 @@ export default function Production() {
           name={<Trans i18nKey="description.modellingTitle">
           </Trans>}
         >
-          <div class="row section capsule">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section capsule">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
               <p>
                 <Trans i18nKey="description.modelling1">
                 </Trans>
@@ -135,11 +135,11 @@ export default function Production() {
             </div>
           </div>
 
-          <div class="row section">
-            <div class="column column-25">
+          <div className="row section">
+            <div className="column column-25">
             </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <h3><Trans i18nKey="description.modellingMoto" /></h3>
               <p>
                 <Trans
@@ -150,12 +150,12 @@ export default function Production() {
             </div>
           </div>
 
-          <div class="row section">
-            <div class="column column-25">
+          <div className="row section">
+            <div className="column column-25">
             </div>
 
-            <div class="column column-offset-10">
-              <Canvas class="canvas">
+            <div className="column column-offset-10">
+              <Canvas className="canvas">
                 <Lights />
                 <Suspense fallback={<Loader />}>
                   {motoShown === 0 ? <KanedaMoto /> : <JokerMoto />}
@@ -170,18 +170,18 @@ export default function Production() {
             </div>
 
           </div>
-          <div class="row section">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
               <button onClick={toggleMoto}>Switch Moto</button>
             </div>
           </div>
 
-          <div class="row section">
-            <div class="column column-25">
+          <div className="row section">
+            <div className="column column-25">
             </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <h3><Trans i18nKey="description.modellingCharacters" /></h3>
               <p>
                 <Trans
@@ -200,12 +200,12 @@ export default function Production() {
                 />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=uptuXWNWpk0" target="blank">How to Make Anime FACE in Blender Explained! + Custom Shadows</a>
                 </em></p>
               </blockquote>
               <Slideshow img={head} />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did1" />
                 </p>
@@ -217,11 +217,11 @@ export default function Production() {
                 />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=ethg2nYSjqg" target="blank">How to create FAST Stylized Hair/Fur in Blender 4.0 post</a>
                 </em></p>
               </blockquote>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={refCapelli} alt="hair reference"></img>
                 </Zoom>
@@ -229,7 +229,7 @@ export default function Production() {
                   <img src={curvePanelCapelli} alt="pannello curve capelli" style={{ paddingLeft: "1rem" }}></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did2" />
                 </p>
@@ -243,12 +243,12 @@ export default function Production() {
                     italics: <span className="italics" />
                   }} />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={kanedaGiacca} alt="Giacca di Kaneda"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did3" />
                 </p>
@@ -260,16 +260,16 @@ export default function Production() {
                 components={{ bold: <span className="bold" /> }}
               />
               <blockquote>
-                <p><em><span class="bold">Source:</span>
+                <p><em><span className="bold">Source:</span>
                   <br /><a href="https://github.com/bnpr/Abnormal" target="blank">Abnormal add-on</a>
                 </em></p>
               </blockquote>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={normali} alt="normali"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did4" />
                 </p>
@@ -277,10 +277,10 @@ export default function Production() {
             </div>
           </div>
 
-          <div class="row section">
-            <div class="column column-25"> </div>
+          <div className="row section">
+            <div className="column column-25"> </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <h3> <Trans i18nKey="description.modellingEnvironment" /></h3>
               <p>
                 <Trans i18nKey="description.modelling8" />
@@ -293,7 +293,7 @@ export default function Production() {
                   }} />
               </p>
 
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={proxiesNodes} alt="Node proxies"></img>
                 </Zoom>
@@ -301,7 +301,7 @@ export default function Production() {
 
               <Slideshow img={proxies} />
 
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans
                     i18nKey="description.did5"
@@ -311,9 +311,9 @@ export default function Production() {
             </div>
           </div>
 
-          <div class="row section">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
               <h3>Grease pencil</h3>
               <p>
                 <Trans
@@ -323,13 +323,13 @@ export default function Production() {
                   }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Sources:</span>
+                <p><em><span className="bold">Sources:</span>
                   <br /><a href="https://www.youtube.com/watch?v=BzTN2yTgTj0" target="blank">My Blender 2D/3D Process with Grease Pencil</a>
                   <br /><a href="https://www.youtube.com/watch?v=xPS3AYe4WJs" target="blank">Experimenting with Blender's Grease Pencil Interpolation</a>
                 </em></p>
               </blockquote>
               <Slideshow img={grease} />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did6" />
                 </p>
@@ -342,19 +342,19 @@ export default function Production() {
         <Collapse
           name={<Trans i18nKey="description.materialTitle" />}
         >
-          <div class="row section capsule">
-            <div class="column column-25">  </div>
+          <div className="row section capsule">
+            <div className="column column-25">  </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <p>
                 <Trans i18nKey="description.material1" />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={motoMaterial} alt="materiale moto"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did7" />
                 </p>
@@ -371,17 +371,17 @@ export default function Production() {
                   }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://blender.stackexchange.com/questions/81851/does-transparency-work-in-eevee " target="blank">Transparency in Eevee</a>
                   <br /><a href="https://www.youtube.com/watch?v=g3PR4uzbXjs" target="blank">How to make a parallax shader</a>
                 </em></p>
               </blockquote>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={vetroMaterial} alt="materiale moto"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did8" />
                 </p>
@@ -400,7 +400,7 @@ export default function Production() {
                 loop={true}
                 onReady={onLoadedData}
               />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did9" />
                 </p>
@@ -411,12 +411,12 @@ export default function Production() {
                   i18nKey="description.material4"
                   components={{ bold: <span className="bold" />, }} />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={wheelMaterial} alt="materiale strada"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did10" />
                 </p>
@@ -427,12 +427,12 @@ export default function Production() {
                   i18nKey="description.material5"
                   components={{ bold: <span className="bold" />, }} />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={motoJokerMaterial} alt="moto Joker"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did11" />
                 </p>
@@ -443,12 +443,12 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, }} />
               </p>
 
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={streetMaterial} alt="materiale strada"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did12" />
                 </p>
@@ -458,18 +458,18 @@ export default function Production() {
             </div>
           </div>
 
-          <div class="row">
-            <div class="column column-25"></div>
-            <div class="column caption column-offset-10">
+          <div className="row">
+            <div className="column column-25"></div>
+            <div className="column caption column-offset-10">
               <Slideshow img={kanedaPose} />
               <p>
                 <Trans i18nKey="description.did13" />
               </p>
             </div>
           </div>
-          <div class="row">
-            <div class="column column-25"></div>
-            <div class="column caption column-offset-10">
+          <div className="row">
+            <div className="column column-25"></div>
+            <div className="column caption column-offset-10">
               <Slideshow img={jokerPose} />
               <p>
                 <Trans i18nKey="description.did14" />
@@ -482,18 +482,18 @@ export default function Production() {
         <Collapse
           name={"Mise-en-scéne"}
         >
-          <div class="row section capsule">
-            <div class="column column-25">
+          <div className="row section capsule">
+            <div className="column column-25">
             </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <p>
                 <Trans i18nKey="description.miseEnScene1" />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <img src={jokerLight} alt="jokerLight"></img>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did15" />
                 </p>
@@ -509,23 +509,23 @@ export default function Production() {
         <Collapse
           name={"VFX"}
         >
-          <div class="row section capsule">
-            <div class="column column-25">
+          <div className="row section capsule">
+            <div className="column column-25">
             </div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <p>
                 <Trans
                   i18nKey="description.vfx1"
                   components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=7_loDcu7N8o" target="blank">How to make lightning strike and ground collapse tutorial</a>
                 </em></p>
               </blockquote>
               <Slideshow img={scintilla} />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did16" />
                 </p>
@@ -536,7 +536,7 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, }} />
               </p>
               <Slideshow img={particelle} />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did17" />
                 </p>
@@ -547,18 +547,18 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=j0r-pG8uulY " target="blank">Blender tire smoke effect tutorial</a>
                   <br /><a href="https://www.youtube.com/watch?v=4QMuXQH_5ZA" target="blank">Volume to Mesh Modifier w/ Mantaflow (2.91)</a>
                 </em></p>
               </blockquote>
               <p>
-                <div class="row images">
+                <div className="row images">
                   <Zoom>
                     <img src={fumo01} alt="fumo"></img>
                   </Zoom>
                 </div>
-                <div class="caption">
+                <div className="caption">
                   <p>
                     <Trans i18nKey="description.did18" />
                   </p>
@@ -568,7 +568,7 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, }} />
               </p>
               <Slideshow img={sassolini} />
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did19" />
                 </p>
@@ -581,15 +581,15 @@ export default function Production() {
         <Collapse
           name={"Rigging"}
         >
-          <div class="row section capsule">
-            <div class="column column-25"> </div>
-            <div class="column column-offset-10">
+          <div className="row section capsule">
+            <div className="column column-25"> </div>
+            <div className="column column-offset-10">
               <h3> <Trans i18nKey="description.riggingMoto" /></h3>
               <p>
                 <Trans i18nKey="description.rigging1" />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=t9lcvW_yZYQ" target="blank">How To Rig Motorcycle in Blender 2.9 - Blender 3D</a>
                 </em></p>
               </blockquote>
@@ -602,18 +602,18 @@ export default function Production() {
               </p>
 
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=f2pTkW-1JkE" target="blank">Character Rigging - Blender 2.80 Fundamentals
                   </a>
                   <br /><a href="https://www.youtube.com/watch?v=4fICQmBEt4Y" target="blank">Blender 2.82: Weight Painting In 5 Minutes </a>
                 </em></p>
               </blockquote>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={rigJoker} alt="shape key lacci"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did20" />
                 </p>
@@ -625,18 +625,18 @@ export default function Production() {
               </p>
 
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=0bFrZn8xlLw" target="blank">Blender 2.82 : Inverse Kinematics In 60 Seconds! (Arm Rig) </a>
                   <br /><a href="https://www.youtube.com/watch?v=Pt3-mHBCoQk" target="blank">Blender 2.8 Inverse Kinematics In 2 Minutes!</a>
                 </em></p>
               </blockquote>
 
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={inverseK} alt="cinematica inversa"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did21" />
                 </p>
@@ -648,7 +648,7 @@ export default function Production() {
                   i18nKey="description.rigging4"
                   components={{ italics: <span className="italics" />, }} />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={schema_lacci} alt="shape key lacci"></img>
                 </Zoom>
@@ -656,7 +656,7 @@ export default function Production() {
                   <img src={lacci} alt="shape key lacci"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans
                     i18nKey="description.did22"
@@ -671,10 +671,10 @@ export default function Production() {
         <Collapse
           name={<Trans i18nKey="description.animationTitle" />}
         >
-          <div class="row section capsule">
-            <div class="column column-25"></div>
+          <div className="row section capsule">
+            <div className="column column-25"></div>
 
-            <div class="column column-offset-10">
+            <div className="column column-offset-10">
               <p><Trans i18nKey="description.animation1" /></p>
               <h3><Trans i18nKey="description.animationCamera" /></h3>
               <p>
@@ -725,7 +725,7 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, italics: <span className="italics" /> }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=gTdRGZA4TXA" target="blank">Blender 2.82 : Hair Rigging, Physics, & Animation</a>
                 </em></p>
               </blockquote>
@@ -742,7 +742,7 @@ export default function Production() {
                   components={{ bold: <span className="bold" />, }} />
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=m61PlfM0hjE" target="blank">Satisfying wave displacement(tutorial) blender 2.92  </a>
                 </em></p>
               </blockquote>
@@ -750,7 +750,7 @@ export default function Production() {
 
               <Slideshow img={cloth} />
 
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did23" />
                 </p>
@@ -768,9 +768,9 @@ export default function Production() {
               </p>
             </div>
 
-          </div><div class="row">
-            <div class="column column-25"></div>
-            <div class="column caption column-offset-10">
+          </div><div className="row">
+            <div className="column column-25"></div>
+            <div className="column caption column-offset-10">
               <ReactPlayer
                 url={caduta}
                 playing={true}
@@ -779,16 +779,17 @@ export default function Production() {
                 playsinline={true}
                 onReady={onLoadedData}
                 loop={true}
+                width={"100%"}
               />
               <p>
                 <Trans i18nKey="description.did24" />
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={timeline} alt="timeline scena 14"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.did25" />
                 </p>
@@ -798,7 +799,7 @@ export default function Production() {
         </Collapse>
 
       </div >
-      <div class="column"></div>
+      <div className="column"></div>
     </div >
 
   )

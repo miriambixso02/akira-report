@@ -43,7 +43,7 @@ const router = createBrowserRouter(
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <div class='container'>
+    <div className='container'>
       <Header />
       <RouterProvider router={router} />
       <ScrollToTop

@@ -15,11 +15,11 @@ export default function App() {
 
   return (
     <>
-      <div class="row main-row">
+      <div className="row main-row">
 
-        <div class="column column-60 column-offset-20 container">
+        <div className="column column-60 column-offset-20 container">
 
-          <div class="column " id="akira-title">
+          <div className="column " id="akira-title">
 
             <ReactPlayer
               url={"https://www.youtube.com/watch?v=YcK93qNTGB8"}
@@ -34,7 +34,7 @@ export default function App() {
               height={"41.08vw"}
             />
 
-            <div class="section">
+            <div className="section">
 
               <p>
                 <Trans i18nKey="description.intro">
@@ -42,7 +42,7 @@ export default function App() {
               </p>
 
               <ul>
-                <li><a href="https://www.instagram.com/miriambixso02/" target="blank">Bissoli Miriam</a>,</li>
+                <li><a href="https://linktr.ee/mirbix02" target="blank">Bissoli Miriam</a>,</li>
                 <li><a href="https://www.instagram.com/acclo_andstuff/" target="blank">Giordano Angelo</a>,</li>
                 <li><a href="https://www.linktr.ee/turoxd" target="blank">Turini Davide</a>.</li>
               </ul>

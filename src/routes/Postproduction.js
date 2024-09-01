@@ -14,16 +14,16 @@ export default function Postproduction() {
   const { t, i18n } = useTranslation();
 
   return (
-    <div class="row main-row">
-      <div class="column column-75 column-offset-10 container">
-        <div class="row section">
-          <div class="column column-25">
-            <h1><span class="bold">POSTPRODUCTION</span></h1>
+    <div className="row main-row">
+      <div className="column column-75 column-offset-10 container">
+        <div className="row section">
+          <div className="column column-25">
+            <h1><span className="bold">POSTPRODUCTION</span></h1>
           </div>
         </div>
-        <div class="row section capsule">
-          <div class="column column-25"> </div>
-          <div class="column column-offset-10">
+        <div className="row section capsule">
+          <div className="column column-25"> </div>
+          <div className="column column-offset-10">
             <p>
               <Trans i18nKey="description.postprod">
               </Trans>
@@ -34,24 +34,24 @@ export default function Postproduction() {
         <Collapse
           name={"Compositing"}
         >
-          <div class="row section capsule">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section capsule">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
               <p>
                 <Trans i18nKey="description.compositing">
                 </Trans>
               </p>
               <blockquote>
-                <p><em><span class="bold">Tutorial:</span>
+                <p><em><span className="bold">Tutorial:</span>
                   <br /><a href="https://www.youtube.com/watch?v=dZ36etj39Ko" target="blank">Blender - Render Separate Grease Pencil / Ink Layer Pass</a>
                 </em></p>
               </blockquote>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={compositing} alt="compositing"></img>
                 </Zoom>
               </div>
-              <div class="caption">
+              <div className="caption">
                 <p>
                   <Trans i18nKey="description.didPost1">
                   </Trans>
@@ -64,17 +64,17 @@ export default function Postproduction() {
         <Collapse
           name={"Rendering"}
         >
-          <div class="row section capsule">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section capsule">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
               <p>
                 <Trans
                   i18nKey="description.rendering1"
-                  components={{ italics: <span className="italics" /> }}
+                  components={{ italics: <span classNameName="italics" /> }}
                 />
               </p>
 
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={renderParam} alt="Render param01"></img>
                 </Zoom>
@@ -86,7 +86,7 @@ export default function Postproduction() {
               <p>
                 <Trans
                   i18nKey="description.rendering2"
-                  components={{ italics: <span className="italics" /> }}
+                  components={{ italics: <span classNameName="italics" /> }}
                 />
               </p>
               <p>
@@ -101,9 +101,9 @@ export default function Postproduction() {
           name={<Trans i18nKey="description.editingTitle">
           </Trans>}
         >
-          <div class="row section capsule">
-            <div class="column column-25"></div>
-            <div class="column column-offset-10">
+          <div className="row section capsule">
+            <div className="column column-25"></div>
+            <div className="column column-offset-10">
 
               <p>
                 <Trans i18nKey="description.editing">
@@ -111,7 +111,7 @@ export default function Postproduction() {
               </p>
 
               <blockquote>
-                <p><em><span class="bold">Sound sources:</span>
+                <p><em><span className="bold">Sound sources:</span>
                   <br /><a href="https://www.youtube.com/watch?v=CAjtimRClYU" target="blank">Geinoh Yamashirogumi - Kaneda (Akira - Original Motion Picture Soundtrack)
                   </a>
                   <br /><a href="https://www.youtube.com/watch?v=9tBHsSD0GAk&t=253s" target="blank">Akira - Biker Gang Fight Scene [4K]
@@ -119,7 +119,7 @@ export default function Postproduction() {
                 </em></p>
               </blockquote>
 
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={premiere} alt="Timeline premiere"></img>
                 </Zoom>
@@ -128,7 +128,7 @@ export default function Postproduction() {
                 <Trans i18nKey="description.didPost3">
                 </Trans>
               </p>
-              <div class="row images">
+              <div className="row images">
                 <Zoom>
                   <img src={intro} alt="Screen Ae intro"></img>
                 </Zoom>
