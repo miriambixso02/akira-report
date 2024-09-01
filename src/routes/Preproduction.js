@@ -73,6 +73,7 @@ export default function Preproduction() {
                   onReady={onLoadedData}
                   width={"100%"}
                   style={{ backgroundColor: "black" }}
+                  height={"auto"}
                 />
                 <p>
                   <Trans i18nKey="description.preDid1">

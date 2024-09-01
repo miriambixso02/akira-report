@@ -80,12 +80,12 @@ button{
   margin:0
 }
 .section{
-  padding-top: 5vh;
-  padding-bottom: 2vh;
+  padding-top: 1vh;
+  padding-bottom: 1vh;
 }
 /* padding to avoid header covering content */
 .main-row{
-  padding-top: 8vh;
+  padding-top: 9.5vh;
   padding-bottom: 5vh;
 }
 .capsule{
@@ -377,6 +377,7 @@ hr{
 #team{
   text-align: right;
 }
+
 }
 
 @media only screen and (max-height: 600px) and (orientation: landscape){
