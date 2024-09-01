@@ -71,6 +71,8 @@ export default function Preproduction() {
                   muted={true}
                   playsinline={true}
                   onReady={onLoadedData}
+                  width={"100%"}
+                  style={{ backgroundColor: "black" }}
                 />
                 <p>
                   <Trans i18nKey="description.preDid1">

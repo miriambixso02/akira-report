@@ -399,6 +399,7 @@ export default function Production() {
                 playsinline={true}
                 loop={true}
                 onReady={onLoadedData}
+                width={"100%"}
               />
               <div className="caption">
                 <p>
