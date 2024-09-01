@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/akira-report/static/css/main.3d54adf5.css",
+    "main.css": "/akira-report/static/css/main.d73dd0db.css",
     "main.js": "/akira-report/static/js/main.8b21dabe.js",
     "reactPlayerYouTube.js": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js",
     "reactPlayerSoundCloud.js": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js",
@@ -76,7 +76,7 @@
     "static/media/globe.png": "/akira-report/static/media/globe.edf1d0fd9d4d65ff5ff6.png",
     "static/media/manubrio_ik.png": "/akira-report/static/media/manubrio_ik.aec55e93b9d6ffcc75ff.png",
     "index.html": "/akira-report/index.html",
-    "main.3d54adf5.css.map": "/akira-report/static/css/main.3d54adf5.css.map",
+    "main.d73dd0db.css.map": "/akira-report/static/css/main.d73dd0db.css.map",
     "main.8b21dabe.js.map": "/akira-report/static/js/main.8b21dabe.js.map",
     "reactPlayerYouTube.0f0a3f27.chunk.js.map": "/akira-report/static/js/reactPlayerYouTube.0f0a3f27.chunk.js.map",
     "reactPlayerSoundCloud.d9244824.chunk.js.map": "/akira-report/static/js/reactPlayerSoundCloud.d9244824.chunk.js.map",
@@ -94,7 +94,7 @@
     "reactPlayerPreview.b8a7b86b.chunk.js.map": "/akira-report/static/js/reactPlayerPreview.b8a7b86b.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3d54adf5.css",
+    "static/css/main.d73dd0db.css",
     "static/js/main.8b21dabe.js"
   ]
 }
