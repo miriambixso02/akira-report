@@ -208,6 +208,7 @@ hr{
 #storyboard{
   display: flex;
   justify-content: space-evenly;
+  padding-left: 10%;
 }
 /* scroll-to-top */
 .custom-scroll-to-top {
@@ -373,6 +374,7 @@ hr{
 }
 #storyboard img{ 
   width:37vw;
+  padding-left: 0;
 }
 #team{
   text-align: right;
