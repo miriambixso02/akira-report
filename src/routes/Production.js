@@ -400,6 +400,7 @@ export default function Production() {
                 loop={true}
                 onReady={onLoadedData}
                 width={"100%"}
+                height={"auto"}
               />
               <div className="caption">
                 <p>
@@ -781,6 +782,7 @@ export default function Production() {
                 onReady={onLoadedData}
                 loop={true}
                 width={"100%"}
+                height={"auto"}
               />
               <p>
                 <Trans i18nKey="description.did24" />
