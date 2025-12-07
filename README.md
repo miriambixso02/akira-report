@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://miriambixso02.github.io/akira-report/">
-<img width="90%"
+<img width="100%"
 height="auto" alt="Akira3D" src="src/assets/img/postprod/thumbnail/Akira_3D_Thumbnail.png"></a>
 </div>
 
