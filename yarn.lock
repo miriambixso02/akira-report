@@ -13673,7 +13673,7 @@ __metadata:
     react-router-dom: "npm:^6.22.3"
     react-scripts: "npm:^5.0.1"
     react-scroll-to-top: "npm:^3.0.0"
-    three: "npm:^0.158.0"
+    three: "npm:^0.159.0"
   languageName: unknown
   linkType: soft
 
@@ -14948,10 +14948,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"three@npm:^0.158.0":
-  version: 0.158.0
-  resolution: "three@npm:0.158.0"
-  checksum: 10c0/b75e88f5e213d026f809d515433f6ce36bb2beebb952120700e850ec9f3fd69032c873ecf3455a586c032c72f4b67ee844b4be867016c7346828b4d1b3560014
+"three@npm:^0.159.0":
+  version: 0.159.0
+  resolution: "three@npm:0.159.0"
+  checksum: 10c0/e5250da9e5c5dab340c8ce68aae812d00e12a238e0f6f581c5dbec399aae30f35f7eec02953147a83365f8cdf58174e39b36c8dc1c26089b141ebdd5b86b9a9b
   languageName: node
   linkType: hard
 
