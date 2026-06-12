@@ -9,7 +9,7 @@
     "@types/three": "^0.158.0",
     "i18next": "^23.12.2",
     "i18next-browser-languagedetector": "^8.0.0",
-    "i18next-http-backend": "^2.5.2",
+    "i18next-http-backend": "^3.0.5",
     "i18next-xhr-backend": "^3.2.2",
     "leva": "^0.9.35",
     "luxon": "^3.4.4",
